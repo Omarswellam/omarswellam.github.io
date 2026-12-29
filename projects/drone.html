@@ -28,21 +28,20 @@
 <section class="p-hero">
   <p class="kicker">MENG 3705 System Dynamics &middot; Fall 2025</p>
   <h1>Quadcopter modeling and control</h1>
-  <p class="lead">We modeled a quadcopter from first principles, showed that without control it is unstable, then designed a controller that flies it along a 3D spiral.</p>
+  <p class="lead">We modeled a quadcopter from first principles, showed that without control it is unstable, then designed a controller that flies it along a 3D spiral in simulation.</p>
   <div class="facts"><span>Role <b>Project Coordinator</b></span><span>Team <b>5</b></span><span>Tools <b>MATLAB, Simulink</b></span></div>
 </section>
-<div class="cover contain"><img src="../img/drone_2.jpg" alt="Spiral trajectory: reference vs actual, 3D, top and side views"></div>
+<div class="cover contain"><img src="../img/drone_2.jpg" alt="The planned spiral against the simulated flight, in 3D and from above"></div>
 <section class="p-body">
 <h2>What it is</h2>
 <p>The group project for MENG 3705 System Dynamics: model a real system from first principles, then control it. The course is about the method, not the system, so our group of five picked a quadcopter.</p>
 
 <h2>What we built: the model</h2>
-<p>A 1.2 kg quadcopter with 0.23 m arms. We derived its nonlinear equations of motion with Newtonian mechanics (thrust, drag, and an offset centre of gravity), then linearised them about hover. The state-space model is controllable and observable, and open loop it is unstable, so it can't fly without a controller.</p>
+<p>A 1.2 kg quadcopter with 0.23 m arms. We derived its nonlinear equations of motion with Newtonian mechanics (thrust, drag, and an offset center of gravity), then linearized them about hover. The state-space model is controllable and observable, and open loop it is unstable, so it can't fly without a controller.</p>
 
 <h2>What we built: the controller</h2>
 <p>A cascaded PID: an outer loop turns position errors in X, Y and Z into the roll and pitch angles and thrust needed; an inner loop holds those angles. I added angle and input limits with anti-windup, and the motor dynamics.</p>
 <figure><img src="../img/drone_1.jpg" alt="The full Simulink model: outer loop, inner loop, motor dynamics and the plant." loading="lazy"><figcaption>The full Simulink model: outer loop, inner loop, motor dynamics and the plant.</figcaption></figure>
-<figure><img src="../img/drone_5.jpg" alt="Inside the outer loop: three PIDs turn position errors into pitch, roll and thrust commands." loading="lazy"><figcaption>Inside the outer loop: three PIDs turn position errors into pitch, roll and thrust commands.</figcaption></figure>
 
 <h2>Results</h2>
 <p>Every axis follows a unit step with under 10% overshoot and stays stable:</p>
@@ -57,15 +56,14 @@
     <tr><td>Roll</td><td class="num">0.77</td><td class="num">3.23</td><td class="num">~0%</td></tr>
   </tbody>
 </table></div>
-<p>Steps in X, Y and Z at the same time behave almost exactly like separate ones, so the axes are well decoupled. On the spiral it drifts wide on the first loop, then tracks the reference closely.</p>
-<figure><img src="../img/drone_3.jpg" alt="Unit steps in X, Y, Z and yaw, with MATLAB's step metrics." loading="lazy"><figcaption>Unit steps in X, Y, Z and yaw, with MATLAB's step metrics.</figcaption></figure>
+<p>Steps in X, Y and Z at the same time behave almost exactly like separate ones, so the axes are well decoupled. The spiral is harder. The height follows well, but the drone flies about half a meter wide on every loop: about 3.5 m from the center instead of 3 m. All of these simulations use the linearized model, so they only hold near hover.</p>
+<figure><img src="../img/drone_3.jpg" alt="Unit steps in X, Y, Z and yaw, from our Simulink model." loading="lazy"><figcaption>Unit steps in X, Y, Z and yaw, from our Simulink model.</figcaption></figure>
 
-<h2>What if the centre of gravity moves?</h2>
-<p>We swept the centre of gravity &plusmn;0.3 m in X and Y: 61 &times; 61 = 3,721 cases. The matrix that splits commands between the four rotors stayed well-conditioned in every one (condition number about 10 to 10.8, none ill-conditioned). Performance does get worse at large offsets, and at the extremes the drone goes partly unstable. The gains were tuned by hand, so there is room to optimise them.</p>
-<figure><img src="../img/drone_4.jpg" alt="Condition number of the rotor-mixing matrix across the centre-of-gravity sweep." loading="lazy"><figcaption>Condition number of the rotor-mixing matrix across the centre-of-gravity sweep.</figcaption></figure>
+<h2>What if the center of gravity moves?</h2>
+<p>We moved the center of gravity by up to &plusmn;0.3 m in X and Y (61 &times; 61 = 3,721 cases) and checked the matrix that splits commands between the four rotors. It stayed well-conditioned every time (condition number 10 to 10.9). That only means the commands can be split on paper. It doesn't mean the drone can fly: the largest offsets are longer than the 0.23 m arms, so a real drone could not hover there. In the step tests, overshoot and settling time get worse as the offset grows, until the drone goes partly unstable. The gains were tuned by hand, so there is room to optimize them.</p>
 
 <h2>What I did</h2>
-<p>We split the work by who was most interested in, and best at, each part. I was the project coordinator, and I built the drone's mathematical model and the Simulink simulation.</p>
+<p>I was the project coordinator, and I built the drone's mathematical model and the Simulink simulation.</p>
 </section>
 <nav class="next">
   <a href="fem.html">&larr; Previous<b>Finite element analysis (Abaqus)</b></a>
@@ -76,7 +74,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:Omar-swellam@aucegypt.edu">Omar-swellam@aucegypt.edu</a></p>
-    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
+    <p>Built with the help of Claude (Anthropic). Team project pages name the team size and my part.</p>
   </div>
 </footer>
 

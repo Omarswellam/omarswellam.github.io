@@ -10,7 +10,7 @@ if (menuBtn) {
     const open = links.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open);
   });
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
 }
 
 // before / after sliders
@@ -38,6 +38,7 @@ document.querySelectorAll('.embed').forEach(em => {
     const f = document.createElement('iframe');
     f.src = em.dataset.src; f.title = em.dataset.title; f.allowFullscreen = true;
     box.replaceChildren(f);
+    em.classList.add('open');
   }, { once: true });
 });
 

@@ -46,13 +46,13 @@
 <p>I used Claude for the Arduino code, the test scripts and the model fit, and we checked its results against our measurements.</p>
 
 <h2>Results</h2>
-<div class="kpis"><div><b>&minus;68%</b><span>sway at 6.35 Hz, 1.09 &rarr; 0.35 g; our target was 50%</span></div><div><b>6.44 Hz</b><span>resonance from our model, against 6.40 Hz measured</span></div><div><b>15</b><span>absorber set-ups tested</span></div></div>
-<figure><img src="../img/tower_response.jpg" alt="Sway of the tower against rotor speed. Grey: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed." loading="lazy"><figcaption>Sway of the tower against rotor speed. Grey: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed.</figcaption></figure>
-<p>It is not better at every speed. The absorber moves the tower's resonance up to 7.07 Hz, and there it sways more than before (1.50 g against 1.11 g). So it works at the speed we designed for, and the turbine would have to stay below 7 Hz.</p>
+<div class="kpis"><div><b>&minus;68%</b><span>sway at 6.35 Hz, 1.09 &rarr; 0.35 g; our target was 50%</span></div><div><b>6.44 Hz</b><span>resonance from our fitted model, against 6.40 Hz measured</span></div><div><b>15</b><span>absorber set-ups tested</span></div></div>
+<figure><img src="../img/tower_response.jpg" alt="Sway of the tower against rotor speed. Gray: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed." loading="lazy"><figcaption>Sway of the tower against rotor speed. Gray: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed.</figcaption></figure>
+<p>It is not better at every speed. The absorber moves the tower's resonance up to 7.07 Hz, and the new peak is higher than the old one (1.50 g against 1.11 g). So it works at the speed we designed for, but above about 6.7 Hz the tower sways more with the absorber than without it.</p>
 
 <h2>Why it moved the peak</h2>
-<p>A well-tuned absorber splits the peak into two smaller ones. Ours was tuned too low, so the tower only felt a stiffer spring and its peak moved up. The clamp that holds the ruler was also not stiff enough, which lowers the absorber's frequency further.</p>
-<p>The tower had a surprise too: its frequency drops as it swings more. A model with a normal spring puts the resonance at 6.54 Hz. We gave it a spring that softens with the swing, fitted it to all the runs together, and got 6.44 Hz.</p>
+<p>A well-tuned absorber splits the peak into two smaller ones. Ours was tuned too low: our fit puts it near 3.5 Hz, and this tower needs about 5.9 Hz. So the tower only felt a stiffer spring, and its peak moved up. The lower peak is still there, at 3 to 4 Hz, but it is too small to stand out. The clamp that holds the ruler was also not stiff enough, which lowers the absorber's frequency further.</p>
+<p>We also found that the tower's frequency drops as it swings more. A model with a normal spring puts the resonance at 6.54 Hz. We gave it a spring that softens with the swing, fitted it to all the runs together, and got 6.44 Hz.</p>
 
 <h2>What is next</h2>
 <p>A ruler tuned near 5.9 Hz with more damping and a stiffer clamp. That is the design that should lower the peak as well.</p>
@@ -66,7 +66,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:Omar-swellam@aucegypt.edu">Omar-swellam@aucegypt.edu</a></p>
-    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
+    <p>Built with the help of Claude (Anthropic). Team project pages name the team size and my part.</p>
   </div>
 </footer>
 

@@ -40,26 +40,33 @@
   <li><b>A mid-range machine gym</b> (EGP 2.39M).</li>
   <li><b>A full machine gym with private coaching</b> (EGP 3.03M): the most expensive, with the most income per year.</li>
 </ul>
-<figure><img src="../img/gym_cashflow.jpg" alt="The full machine gym as a cash flow: EGP 3.03M up front, about 1.40M a year for 10 years, and 0.51M back when the equipment is sold." loading="lazy"><figcaption>The full machine gym as a cash flow: EGP 3.03M up front, about 1.40M a year for 10 years, and 0.51M back when the equipment is sold.</figcaption></figure>
+<p>The full gym, for example, costs EGP 3.03M up front, brings in about 1.40M a year for 10 years, and gets 0.51M back when the equipment is sold.</p>
 
 <h2>Does each option pay off?</h2>
-<p>We needed at least a 23% return a year (the MARR) and checked each option six ways: present, annual and future worth, rate of return, payback and benefit/cost ratio. All three pass every test.</p>
+<p>We needed at least a 23% return a year (the MARR) and checked each option six ways: present, annual and future worth, rate of return, discounted payback and benefit/cost ratio. All three pass every test.</p>
 <div class="table-wrap"><table>
-  <thead><tr><th>Option</th><th class="num">Investment (EGP)</th><th class="num">Present worth (EGP)</th><th class="num">Return</th><th class="num">Payback (years)</th><th class="num">B/C</th></tr></thead>
+  <thead><tr><th>Option</th><th class="num">Investment (EGP)</th><th class="num">Present worth (EGP)</th><th class="num">Return</th><th class="num">Discounted payback (years)</th><th class="num">B/C</th></tr></thead>
   <tbody>
-    <tr><td>Free weights</td><td class="num">1.75M</td><td class="num">1.05M</td><td class="num">40.4%</td><td class="num">3.4</td><td class="num">1.07</td></tr>
-    <tr><td>Mid-range machines</td><td class="num">2.39M</td><td class="num">1.75M</td><td class="num">44.1%</td><td class="num">3.4</td><td class="num">1.14</td></tr>
+    <tr><td>Free weights</td><td class="num">1.75M</td><td class="num">1.05M</td><td class="num">40.4%</td><td class="num">3.9</td><td class="num">1.07</td></tr>
+    <tr><td>Mid-range machines</td><td class="num">2.39M</td><td class="num">1.75M</td><td class="num">44.1%</td><td class="num">3.5</td><td class="num">1.14</td></tr>
     <tr><td>Full machines + coaching</td><td class="num">3.03M</td><td class="num">2.36M</td><td class="num">45.4%</td><td class="num">3.3</td><td class="num">1.23</td></tr>
   </tbody>
 </table></div>
+<figure><img src="../img/gym_payback.jpg" alt="The running total for each option, with later money counted as worth less. Each line crosses zero in its payback year." loading="lazy"><figcaption>The running total for each option, with later money counted as worth less. Each line crosses zero in its payback year.</figcaption></figure>
 
 <h2>Is the extra money worth it?</h2>
-<p>When every option passes, the real question is whether each step up in cost earns its keep. Going from free weights to mid-range machines costs EGP 640,000 more and earns 54% a year on it. Going from mid-range to the full gym costs another 640,000 and earns 50%. Both beat 23%, so the full machine gym wins.</p>
-<figure><img src="../img/gym_incremental.jpg" alt="The incremental rate-of-return analysis: each extra EGP 640,000 earns well above the 23% minimum." loading="lazy"><figcaption>The incremental rate-of-return analysis: each extra EGP 640,000 earns well above the 23% minimum.</figcaption></figure>
+<p>All three pass, so the next question is whether each step up in cost is worth it. Going from free weights to mid-range machines costs EGP 640,000 more and earns 54% a year on it. Going from mid-range to the full gym costs another 640,000 and earns 50%. Both beat 23%, so the full machine gym wins.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Step up</th><th class="num">Extra cost (EGP)</th><th class="num">Extra income a year (EGP)</th><th class="num">Return on the extra</th></tr></thead>
+  <tbody>
+    <tr><td>Free weights to mid-range</td><td class="num">640,000</td><td class="num">350,061</td><td class="num">54.1%</td></tr>
+    <tr><td>Mid-range to full gym</td><td class="num">640,000</td><td class="num">324,269</td><td class="num">50.0%</td></tr>
+  </tbody>
+</table></div>
 
 <h2>What could change the answer</h2>
 <p>We moved every input from &minus;100% to +100% and watched the present worth of the full gym. Membership fees dominate. Reading the chart, if membership income came in about 20% below plan, the gym would no longer earn its 23%. Rent and staff come next. The full gym and the mid-range gym are also close (45% against 44%), so the choice rests mostly on filling the memberships.</p>
-<figure><img src="../img/gym_sensitivity.jpg" alt="Sensitivity of the full machine gym's present worth to each input. Membership (the steep blue line) matters far more than anything else." loading="lazy"><figcaption>Sensitivity of the full machine gym's present worth to each input. Membership (the steep blue line) matters far more than anything else.</figcaption></figure>
+<figure><img src="../img/gym_sensitivity.jpg" alt="What happens to the full gym if one input is 20% above or below our plan. Values are read from our report&rsquo;s sensitivity chart." loading="lazy"><figcaption>What happens to the full gym if one input is 20% above or below our plan. Values are read from our report&rsquo;s sensitivity chart.</figcaption></figure>
 
 <h2>What I did</h2>
 <p>I built the Excel financial model: every revenue and cost line, year by year, for each option, and from it the present, annual and future worth, the rate of return, payback, benefit/cost, the incremental analysis and the sensitivity chart.</p>
@@ -73,7 +80,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:Omar-swellam@aucegypt.edu">Omar-swellam@aucegypt.edu</a></p>
-    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
+    <p>Built with the help of Claude (Anthropic). Team project pages name the team size and my part.</p>
   </div>
 </footer>
 

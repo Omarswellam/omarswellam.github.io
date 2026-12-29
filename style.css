@@ -112,18 +112,19 @@ p { margin: 0 0 1em; }
 @media (max-width: 700px) { .section { padding: 64px 0; } }
 
 /* about */
-.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
-.about p { font-size: 1.05rem; }
-.about .interests { grid-column: 1 / -1; }
-.interests h3 { margin-bottom: 14px; }
-.interests dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; margin: 0; border-top: 1px solid var(--line); padding-top: 18px; }
-.interests dt { font-weight: 600; font-size: .95rem; }
-.interests dd { margin: 2px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
-@media (max-width: 700px) { .interests dl { grid-template-columns: 1fr; } }
-.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.photos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); }
-.photos img.wide { grid-column: 1 / -1; aspect-ratio: 4/3; }
-@media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 32px; } }
+.about { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: start; }
+.about h2 { margin-bottom: 14px; }
+.about p { margin-bottom: 12px; }
+.interests { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+.interests h3 { margin-bottom: 10px; }
+.interests dl { display: grid; gap: 8px; margin: 0; }
+.interests dl div { display: grid; grid-template-columns: 190px 1fr; gap: 0 16px; font-size: .95rem; line-height: 1.5; }
+.interests dt { font-weight: 600; }
+.interests dd { margin: 0; color: var(--muted); }
+.photos { display: grid; gap: 12px; }
+.photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); }
+@media (max-width: 960px) { .about { grid-template-columns: 1fr; gap: 28px; } .photos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .interests dl div { grid-template-columns: 1fr; } .interests dl { gap: 12px; } }
 
 /* project grid */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -239,4 +240,5 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .vids { max-width: 560px; margin: 0 auto 40px; }
 .vids video { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); display: block; background: #000; }
 @media (max-width: 620px) { .vids { grid-template-columns: 1fr 1fr; gap: 10px; } }
+@media (max-width: 999px) { .embed.wide.open .embed-box { aspect-ratio: auto; height: 640px; } }
 @media (min-width: 1000px) { .embed.wide { margin-inline: -130px; } .embed.wide .embed-box { aspect-ratio: auto; height: 640px; } }

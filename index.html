@@ -22,10 +22,10 @@
     <a class="brand" href="#top">Omar Swellam</a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="links">
+      <a href="#about">About</a>
       <a href="#projects">Engineering</a>
       <a href="#economics">Economics</a>
       <a href="#tools">Tools</a>
-      <a href="#about">About</a>
       <a class="btn small" href="Omar_Swellam_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
@@ -38,7 +38,7 @@
     <div class="hero-in">
       <div>
         <h1>Omar Swellam</h1>
-        <p class="lead">Mechanical engineering senior at the American University in Cairo (AUC). I like machines where the mechanics, the electronics and the software all have to work together. Right now that means a five-axis 3D printer, an underwater robot and a steering wheel that pushes back.</p>
+        <p class="lead">Mechanical engineering senior at the American University in Cairo (AUC). I like machines where the mechanics, the electronics and the software all have to work together. Right now that means a five-axis 3D printer, an underwater robot and a force-feedback steering wheel.</p>
         <div class="cta">
           <a class="btn" href="Omar_Swellam_CV.pdf" target="_blank" rel="noopener">View CV</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/omar-swellam" target="_blank" rel="noopener">LinkedIn</a>
@@ -52,7 +52,7 @@
     <ul class="now">
       <li><a href="projects/s5.html">
         <span class="now-role">Senior thesis<small>Coordinator, team of 5</small></span>
-        <span class="now-what"><b>Five-axis 3D printer</b>The bed tilts, and our software curves the layers to fit each part. In simulation, parts need <strong>66% less support material</strong> over 42 test parts.</span>
+        <span class="now-what"><b>Five-axis 3D printer</b>The bed tilts, and our software curves the layers to fit each part. In simulation, 42 test parts together need <strong>66% less support material</strong>.</span>
         <span class="now-go" aria-hidden="true">&rarr;</span></a></li>
       <li><a href="projects/pawl.html">
         <span class="now-role">Research<small>Research Assistant, AUC</small></span>
@@ -66,7 +66,31 @@
   </div>
 </section>
 
-<section id="projects" class="section soft">
+<section id="about" class="section soft">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm graduating in May 2027, with a minor in economics.</p>
+      <p>When I wanted to understand how an F1 car works, I taught myself Fusion 360 and modeled one, engine and all. Later I did the same with a jet engine.</p>
+      <p>On my thesis I coordinate a team of five. I set the priorities and split the tasks, and we each hand in a log every two weeks.</p>
+      <p>My minor is mostly development and labor economics, focused on Egypt and the Middle East. I like that it makes me think about the people side of things.</p>
+      <div class="interests">
+        <h3>Outside work</h3>
+        <dl>
+          <div><dt>F1 and sim racing</dt><dd>I follow Formula 1 and race in a league with friends.</dd></div>
+          <div><dt>Football and sports</dt><dd>I play football and padel when I can, plus the occasional hike.</dd></div>
+          <div><dt>Markets and world news</dt><dd>I like staying up to date on financial markets and world affairs.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="photos">
+      <img src="img/hike.jpg" alt="Omar on a mountain hike with friends" loading="lazy">
+      <img src="img/egypt_wc.jpg" alt="Omar with friends celebrating Egypt's World Cup win over New Zealand" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
   <div class="wrap">
     <div class="section-head">
       <h2>Engineering projects</h2>
@@ -78,7 +102,7 @@
         <div class="tile-body">
           <p class="tile-meta">Senior thesis &middot; 2026&ndash;2027 &middot; Coordinator, team of 5</p>
           <h3>Five-axis 3D printer (S5)</h3>
-          <p>Software that curves each layer so parts need less support, or come out stronger. In simulation, 66% less support over 42 test parts. Open it to turn the machine in 3D.</p>
+          <p>Software that curves each layer so parts need less support, or should come out stronger. In simulation, 42 test parts together need 66% less support. Open it to turn the machine in 3D.</p>
           <span class="more">Read more &rarr;</span>
         </div>
       </a>
@@ -104,7 +128,7 @@
       </a>
 
       <a class="tile" href="projects/pawl.html">
-        <div class="tile-img word"><b>4&times;</b><span>finer steps than the tooth pitch</span></div>
+        <div class="tile-img word"><b>4&times;</b><span>finer steps than the tooth pitch, by design</span></div>
         <div class="tile-body">
           <p class="tile-meta">Research &middot; Research Assistant</p>
           <h3>Micro linear actuators</h3>
@@ -118,7 +142,7 @@
         <div class="tile-body">
           <p class="tile-meta">Finite element methods &middot; Fall 2026</p>
           <h3>Finite element analysis (Abaqus)</h3>
-          <p>A 96-run metal-cutting study with ANOVA, a sharp corner resolved in three chained submodels, and a necking lab.</p>
+          <p>A 96-run metal-cutting study with ANOVA, a submodel study of a sharp corner, and a necking lab.</p>
           <span class="more">Read more &rarr;</span>
         </div>
       </a>
@@ -134,11 +158,11 @@
       </a>
 
       <a class="tile" href="projects/drone.html">
-        <div class="tile-img fit"><img src="img/drone_2.jpg" alt="Quadcopter spiral trajectory, reference and actual" loading="lazy"></div>
+        <div class="tile-img fit"><img src="img/drone_2.jpg" alt="The planned spiral and the simulated drone flight" loading="lazy"></div>
         <div class="tile-body">
           <p class="tile-meta">System dynamics &middot; Fall 2025 &middot; Coordinator</p>
           <h3>Quadcopter modeling and control</h3>
-          <p>Nonlinear model, cascaded PID in Simulink, a 3D spiral, and 3,721 centre-of-gravity cases.</p>
+          <p>A drone modeled from first principles, with a cascaded PID controller in Simulink. Tested on steps and a 3D spiral.</p>
           <span class="more">Read more &rarr;</span>
         </div>
       </a>
@@ -177,7 +201,7 @@
   </div>
 </section>
 
-<section id="economics" class="section">
+<section id="economics" class="section soft">
   <div class="wrap">
     <div class="section-head">
       <h2>Economics projects</h2>
@@ -187,7 +211,7 @@
       <a class="card-link" href="projects/gym.html">
         <p class="tile-meta">Engineering economy &middot; Spring 2024 &middot; team of 3</p>
         <h3>Which gym to open?</h3>
-        <p>Three ways to fit out the same gym, compared over 10 years. The incremental analysis picks the full machine gym: a <b>45% return</b> and payback in <b>3.3 years</b>. I built the Excel financial model.</p>
+        <p>Three ways to fit out the same gym, compared over 10 years. The incremental analysis picks the full machine gym: a <b>45% return</b> and a discounted payback of <b>3.3 years</b>. I built the Excel financial model.</p>
         <span class="more">Read more &rarr;</span>
       </a>
       <a class="card-link" href="projects/oil.html">
@@ -199,7 +223,7 @@
       <a class="card-link" href="projects/subsidies.html">
         <p class="tile-meta">ECON 4051 final paper &middot; Spring 2026 &middot; solo</p>
         <h3>Subsidies or cash transfers?</h3>
-        <p>Whether a mix of blanket subsidies and targeted cash beats either alone in middle-income MENA. Egypt's Takaful and Karama: beneficiaries consume about <b>8.4% more</b>, and <b>67%</b> are in the poorest two quintiles against a 60% target.</p>
+        <p>I ask whether a mix of blanket subsidies and targeted cash works better than either one alone in middle-income countries of the Middle East and North Africa. Egypt's Takaful and Karama: beneficiaries consume about <b>8.4% more</b>, and <b>67%</b> are in the poorest two quintiles against a 60% target.</p>
         <span class="more">Read more &rarr;</span>
       </a>
       <article>
@@ -221,17 +245,17 @@
   </div>
 </section>
 
-<section id="tools" class="section soft">
+<section id="tools" class="section">
   <div class="wrap">
     <div class="section-head">
       <h2>Tools I built</h2>
-      <p class="sub">Software I made for my thesis and for myself, with AI coding agents. The decisions and the checking stay with me.</p>
+      <p class="sub">Software I made for my thesis and for myself, using AI coding agents.</p>
     </div>
     <div class="cards2">
       <article>
         <p class="tile-meta">Thesis &middot; the S5 slicer</p>
         <h3>Agent team for my thesis</h3>
-        <p>Several coding agents build S5 in parallel from one shared task board. Each lead agent hands bulk reading and routine edits to cheaper sub-agents. I review, test and make the calls.</p>
+        <p>Several AI coding agents build S5 from one shared task board. I set the tasks, review and test their work, and make the calls.</p>
       </article>
       <article>
         <p class="tile-meta">Outside my courses</p>
@@ -247,36 +271,12 @@
   </div>
 </section>
 
-<section id="about" class="section">
-  <div class="wrap about">
-    <div>
-      <h2>About me</h2>
-      <p>I'm Omar, a senior mechanical engineering student at AUC, graduating in May 2027, with a minor in economics.</p>
-      <p>I've always been into engineering. Growing up it was planes, rockets and cars. I wanted to know how they fly, how they get to space and how they go so fast. I never really grew out of it. When I wanted to understand how an F1 car works, I taught myself Fusion 360 and modeled one, engine and all. Later I did the same with a jet engine, because I've always loved planes. That's still how I work: pick something I'm curious about and model it until I understand it.</p>
-      <p>Right now most of my time goes into my thesis, a five-axis 3D printer. I coordinate a team of five: I set the priorities, split the tasks, and we each hand in a log every two weeks. A lot of the work is software, so I use AI agents and treat them like a team too. They get clear tasks, they write logs, and I check their work before I trust it.</p>
-      <p>Economics is the other half. My minor is mostly development and labor economics, focused on Egypt and the Middle East. I've written on whether cash transfers beat subsidies, why youth unemployment stays high even as vocational schools grow, and why so many skilled Egyptians leave. I like that it makes me think about the people side of things, not just whether the engineering works.</p>
-    </div>
-    <div class="photos">
-      <img class="wide" src="img/hike.jpg" alt="Omar on a mountain hike with friends" loading="lazy">
-      <img class="wide" src="img/egypt_wc.jpg" alt="Omar with friends celebrating Egypt's World Cup win over New Zealand" loading="lazy">
-    </div>
-    <div class="interests">
-      <h3>Outside work</h3>
-      <dl>
-        <div><dt>F1 and sim racing</dt><dd>I follow Formula 1 and race in a league with friends.</dd></div>
-        <div><dt>Football and sports</dt><dd>I play football and padel when I can, plus the occasional hike.</dd></div>
-        <div><dt>Markets and world news</dt><dd>I like staying up to date on financial markets and world affairs.</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:Omar-swellam@aucegypt.edu">Omar-swellam@aucegypt.edu</a></p>
-    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
+    <p>Built with the help of Claude (Anthropic). Team project pages name the team size and my part.</p>
   </div>
 </footer>
 

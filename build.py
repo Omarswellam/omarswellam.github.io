@@ -66,7 +66,7 @@ def page(slug, desc, body):
 <footer class="foot">
   <div class="wrap foot-in">
     <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
+    <p>Built with the help of Claude (Anthropic). Team project pages name the team size and my part.</p>
   </div>
 </footer>
 
@@ -119,23 +119,23 @@ def hero(kicker, title, lead, facts):
 # ------------------------------------------------------------------ S5
 page("s5", "Senior thesis: a five-axis 3D printer and the slicer that curves its layers for less support or more strength.", f"""
 {hero("Senior thesis &middot; 2026&ndash;2027", TITLES["s5"],
-      "A 3D printer whose bed tilts, and the software that curves each layer, so a part needs less support material or comes out stronger where it is pulled.",
+      "A 3D printer whose bed tilts, and the software that curves each layer, so a part needs less support material or should come out stronger where it is pulled.",
       [("Role", "Thesis Coordinator"), ("Team", "5"), ("Tools", "Python, FEA, RepRapFirmware")])}
 <div class="pairs">
 {ba("mushroom", "Mushroom cap", "Flat: the cap hangs out over air, so everything in red has to be printed as support (about 2.2 g) and thrown away. S5: the layers bend up into the cap, so each layer sits on the one before it, the overhang area drops from 724 to 1 mm&sup2;, and no support is printed.")}
 {ba("capital", "Column capital", "Flat: the wide top hangs out past the column and needs support all round. S5: the top layers curve, the overhang area drops from 452 to 0 mm&sup2;, and it prints with no support at all.")}
 </div>
-<p class="note">How to read these: each picture is the part cut through the middle. The dark lines are every 10th layer, the way the nozzle builds it up from the bed (the grey bar). Red is support material. Both are from an early run of the slicer.</p>
+<p class="note">How to read these: each picture is the part cut through the middle. The dark lines are every 10th layer, the way the nozzle builds it up from the bed (the gray bar). Red is support material. Both are from an early run of the slicer.</p>
 <section class="p-body">
 <h2>What it is</h2>
-<p>My senior thesis, with a team of five: a five-axis 3D printer and the slicer that drives it. A normal printer stacks flat layers. Anything that hangs out more than about 45&deg; has nothing under it, so the slicer adds support material that is printed and then thrown away. Flat layers are also weak in one direction: a part pulled across its layers breaks along them.</p>
+<p>My senior thesis, with a team of five: a five-axis 3D printer and the slicer that drives it. A normal printer stacks flat layers. Anything that hangs out more than about 45&deg; has too little under it, so the slicer adds support material that is printed and then thrown away. Flat layers are also weak in one direction: a part pulled across its layers breaks along them.</p>
 <p>A five-axis printer can tilt the part while it prints (ours is designed to tilt 47.5&deg; in every direction), so the layers don't have to be flat. The hard part is the software: deciding how the layers should curve and making sure the nozzle never hits the part or the bed.</p>
 {fig("s5_print.webp", "A coil (a small spring) printed in S5&rsquo;s Machine view: the bed tilts and moves on its three poles while the nozzle lays the curved layers. This is the slicer&rsquo;s simulation; the printer itself is not built yet.", "Animation of the S5 printer&rsquo;s bed tilting while it prints a coil")}
 
 <h2>The machine</h2>
 {embed("printer.html", "printer_poster.jpg", "3D model of the S5 five-axis printer", "Turn it, tilt the bed and take it apart. The first click loads a few MB. This is the CAD; the printer is not built yet.", wide=True)}
-<p>The bed sits on three ball joints, and each one rides on its own motorised screw. Move the three together and the bed goes up and down. Move them apart and it tilts.</p>
-<p>In December I redesigned the whole machine. The version in our first thesis report tilts between 42&deg; and 58&deg; depending on the direction. This one reaches 47.5&deg; whichever way it leans, takes up 32% less space without its housing (194 to 132 litres), and is designed around parts we can buy in Egypt. The CAD is written as Python scripts, so when one size changes, everything that touches it updates and gets checked for collisions again.</p>
+<p>The bed sits on three ball joints, and each one rides on its own motorized screw. Move the three together and the bed goes up and down. Move them apart and it tilts.</p>
+<p>In December I redesigned the whole machine. The version in our first thesis report tilts between 42&deg; and 58&deg; depending on the direction. This one reaches 47.5&deg; whichever way it leans, takes up 32% less space without its housing (194 to 132 liters), and is designed around parts we can buy in Egypt. The CAD is written as Python scripts, so when one size changes, everything that touches it updates and gets checked for collisions again.</p>
 
 <h2>The slicer</h2>
 <p>Each part on the plate gets one of two modes:</p>
@@ -143,7 +143,7 @@ page("s5", "Senior thesis: a five-axis 3D printer and the slicer that curves its
   <li><b>Low support:</b> the layers curve around the overhangs, so less of the part hangs over air.</li>
   <li><b>Strength:</b> a finite element analysis (FEA) of the part under its loads finds where it is pulled hardest, and the layers curve so the pull runs along them, not across.</li>
 </ul>
-<p>Then it checks every move for collisions with the tilted bed, fixes the ones it finds, and hands the curved layers to CuraEngine for the actual toolpaths. The printer runs RepRapFirmware 3.6.3 on a Duet 3. I had AI coding agents add the machine's five-axis kinematics to it, so the slicer and the printer use the same maths. Saving G-code refuses any file the printer would stop on, and lists the moves that would cause it.</p>
+<p>Then it checks every move for collisions with the tilted bed, fixes the ones it finds, and hands the curved layers to CuraEngine for the actual toolpaths. The printer will run RepRapFirmware 3.6.3 on a Duet 3. We added the machine's five-axis kinematics to it, so the slicer and the printer use the same math. So far the firmware has only been tested on a PC. Saving G-code refuses any file the printer would stop on, and lists the moves that would cause it.</p>
 
 <h2>Results: support</h2>
 <p>We sliced 42 test parts with S5 and with normal flat layers, using the same machine profile. These are simulations. Nothing has been printed on the machine yet.</p>
@@ -155,36 +155,37 @@ page("s5", "Senior thesis: a five-axis 3D printer and the slicer that curves its
 <p>In an earlier test on 8 strength parts, the stress pulling across the layers went down on 7, by up to 56%. The single most-stressed spot improves less (about 8% on this arm), and these are simulations: the printer isn't built yet, so nothing has been break-tested.</p>
 
 <h2>What is next</h2>
-<p>We build the printer and test it next semester. That is when the simulated numbers meet a real print.</p>
+<p>We build the printer and test it next semester. Then we can compare the simulations with real prints.</p>
 
 <h2>What I did</h2>
 <p>We split the thesis by who is most interested in, and best at, each part. Mine:</p>
 <ul>
   <li>Coordinate the team of five since September 2026: split the tasks, set the weekly priorities and keep the progress log.</li>
-  <li>Built the slicer with one teammate, and directed the firmware changes. We used several AI coding agents on a shared task board for both: they claim tasks and log results, and I review and test their work before it is accepted.</li>
-  <li>Used AI coding agents to build a simple mass-spring-damper model that predicts the printer's vibration in seconds. It is tuned to finite element runs, and its natural frequencies were 8% off on average on runs it had not seen. We used these results to choose the input shaping: a ZVD shaper at 35 Hz, to cancel the two main frame-sway modes. We haven't tested it on the printer yet.</li>
+  <li>Built the slicer with one teammate, and directed the firmware changes.</li>
+  <li>Predicted the printer's vibration with a simple mass-spring-damper model that runs in seconds. It is tuned to finite element runs, and its natural frequencies were 8% off on average on runs it had not seen. We used these results to choose the input shaping, which times each move so the frame shakes less: a ZVD shaper at 35 Hz, aimed at the two main frame-sway modes. We haven't tested it on the printer yet.</li>
   <li>Redesigned the machine in December 2026, the version in the 3D model above.</li>
 </ul>
+<p>AI coding agents wrote a lot of the code for the slicer, the firmware, the vibration model and the CAD. I set their tasks, and I review and test their work before it is accepted, because they get plenty wrong. One example: looking at the printer's CAD, I couldn't see how the nuts would get into the frame bars. So I had it checked, and in the planned build order 134 of the 199 nuts could no longer slide in when their turn came. With the new order all 199 go in. That is checked in the CAD only, not on real parts yet.</p>
 </section>
 """)
 
 # ------------------------------------------------------------------ FEM
-page("fem", "MENG 4553 Finite Element Methods in Abaqus: a metal-cutting study with adaptive meshing, a three-tier submodel chain that resolves a sharp corner within a 1,000-node license, plus thermo-plastic necking.", f"""
+page("fem", "MENG 4553 Finite Element Methods in Abaqus: a metal-cutting study with adaptive meshing, a submodel study of a sharp corner, and thermo-plastic necking.", f"""
 {hero("MENG 4553 Finite Element Methods &middot; Fall 2026", TITLES["fem"],
-      "Finite element work in Abaqus for MENG 4553: a metal-cutting study, a sharp-corner submodel study and a necking lab. Our license only allows 1,000 nodes per model, so most of the work is getting an answer you can trust out of a small mesh.",
+      "Finite element work in Abaqus for MENG 4553: a metal-cutting study, a sharp-corner submodel study and a necking lab. Our license only allows 1,000 nodes per model, so the meshes had to be small and checked carefully.",
       [("Software", "Abaqus + Python"), ("Limit", "1,000 nodes per model"), ("Final project", "solo")])}
-<div class="cover contain"><img src="../img/fem_ale.jpg" alt="Simulated metal cut, without and with adaptive meshing, coloured by plastic strain"></div>
+<div class="cover contain"><img src="../img/fem_ale.jpg" alt="Simulated metal cut, without and with adaptive meshing, colored by plastic strain"></div>
 <section class="p-body">
 <h2>Final project: what decides the result of a simulated metal cut?</h2>
 <p>When you simulate a cut, the chip stretches the elements until they are badly distorted. Adaptive (ALE) meshing keeps smoothing the mesh while it deforms. The project was about whether it helps. I also wanted to know which settings of the model decide the answer.</p>
-<p>I simulated cutting AISI 4340 steel in Abaqus/Explicit, with plasticity and damage. Changing one setting at a time gave no clear picture. So I ran a designed experiment, where many settings change together in a planned pattern, and analysed it with ANOVA. AI scripted the runs and the analysis.</p>
+<p>I simulated cutting AISI 4340 steel in Abaqus/Explicit, with plasticity and damage. Changing one setting at a time gave no clear picture. In my quality control course we had covered designed experiments, where many settings change together in a planned pattern and ANOVA shows which ones matter. So I decided to use one here. I used AI to write the scripts, and I had to keep checking it: at one point it was wrong about which changes the assignment allowed.</p>
 {kpis(("96", "runs, 92 of them finished"), ("15", "settings tested"), ("&minus;161 N", "thrust force when friction drops from 0.4 to 0.1"), ("11.0 &rarr; 3.5", "element aspect ratio (95th percentile) with ALE, at the given settings"))}
 <p>Friction was the only setting that affected everything: both cutting forces, how long the chip stays on the tool, and how far it lifts off. The largest effect on the main cutting force came from a numerical setting (hourglass control), not from the material, so the force values need care. Adaptive meshing makes the mesh much cleaner, but on its own it had no significant effect on any of the four results.</p>
-{fig("fem_anova.jpg", "Effect of each setting on the four results. Blue bars are significant (p &lt; 0.05), grey bars are not.")}
+{fig("fem_anova.jpg", "Effect of each setting on the four results. Blue bars are significant (p &lt; 0.05), gray bars are not. &ldquo;Exam level&rdquo; is the value given in the assignment, and JC is the Johnson-Cook material model.")}
 <p>What this doesn't show: each setting was tested at only two values. I had no cutting test to compare against, so the model isn't validated, and the chip doesn't curl the way a real one does.</p>
 
 <h2>A sharp corner in 1,000 nodes</h2>
-<p>The part is a stepped plate under 10 kN, about 200 MPa away from the step. Where the two widths meet there is a sharp 270&deg; inside corner. In theory the stress there is infinite (the Williams singularity), so it keeps rising as the mesh gets finer. The question is what number you can honestly report, when the free Learning Edition caps every model at 1,000 nodes.</p>
+<p>This was a group take-home, with a team of four, and I was the group lead. The part is a stepped plate under 10 kN, about 200 MPa away from the step. Where the two widths meet there is a sharp 270&deg; inside corner. In theory the stress there is infinite (the Williams singularity), so it keeps rising as the mesh gets finer. The question is what number you can honestly report, when the free Learning Edition caps every model at 1,000 nodes.</p>
 
 <h2>The approach: three tiers</h2>
 <ul>
@@ -193,41 +194,34 @@ page("fem", "MENG 4553 Finite Element Methods in Abaqus: a metal-cutting study w
   <li><b>Tier 3</b> zooms in again on the corner itself (996 nodes).</li>
 </ul>
 <p>Each model stays under the limit, but together they reach a mesh far finer than one 1,000-node model could.</p>
-{fig("fem_4.jpg", "The three meshes at true scale: each tier zooms into the corner of the one before.")}
-
-{fig("fem_1.jpg", "Von Mises stress in the three tiers.")}
-{kpis(("436", "MPa, tier 1 peak"), ("1,155", "MPa, tier 2 peak"), ("1,555", "MPa, tier 3 peak"), ("2,057", "MPa, extrapolated"))}
-<p>I checked mesh convergence with Richardson extrapolation, as set out in ASME V&amp;V 10. The extrapolated peak is 2,057 MPa, but the grid convergence index (GCI) is 40%. That doesn't mean the models are wrong. It is what a singular corner should do: the stress never settles. The useful conclusion is that you can't design to the peak at a sharp corner. You add a fillet, or you judge the part on the stress a short distance away.</p>
-{fig("fem_2.jpg", "Peak stress against mesh size: it keeps climbing, as a singularity should.")}
-{fig("fem_3.jpg", "The extrapolated stress field, mapped back onto the mesh with an Abaqus Python script.")}
+{kpis(("436", "MPa, tier 1 peak"), ("1,155", "MPa, tier 2 peak"), ("1,555", "MPa, tier 3 peak"), ("2,851", "MPa, two meshes finer"))}
+<p>The assignment asked us to estimate the converged peak with Richardson extrapolation (ASME V&amp;V 10). It gives 2,057 MPa, with an estimated mesh error (GCI) of 40%. Then we ran two finer meshes, and the peak went straight past that number, to 2,102 and then 2,851 MPa. So 2,057 is not a real limit: at a sharp corner the stress never settles, and you can't design to the peak. You add a fillet, or you judge the part on the stress a short distance away.</p>
+{fig("fem_2.jpg", "Peak stress against mesh size: it keeps climbing, as a singularity should. The first three points are the tiers above.")}
 
 <h2>Lab: thermo-plastic necking</h2>
 <p>A notched bar pulled until it necks, once slowly and once fast. Plastic work turns into heat, and how hot the neck gets depends on how fast you pull, because the heat has less time to escape.</p>
-{kpis(("20.0 &deg;C", "peak temperature, slow pull"), ("444.5 &deg;C", "fast pull"), ("607 &deg;C", "adiabatic (no heat escapes)"), ("6.78 kN", "peak force"))}
-<div class="figs">
-  {fig("fem_5.jpg", "Notched bar: mesh, plastic strain and temperature at the neck.")}
-  {fig("fem_6.jpg", "Peak temperature against displacement.")}
-</div>
+{kpis(("20.0 &deg;C", "peak temperature, slow pull (it stays at the starting temperature)"), ("444.5 &deg;C", "fast pull"), ("607 &deg;C", "adiabatic (no heat escapes)"), ("6.78 kN", "peak force"))}
+{fig("fem_5.jpg", "The neck after the fast pull: most of the stretching and the heat are in one small area.")}
+{fig("fem_6.jpg", "The hottest point in the bar as it is pulled, for the three runs.")}
 </section>
 """)
 
 # ------------------------------------------------------------------ drone
 page("drone", "MENG 3705 System Dynamics: nonlinear quadcopter model and cascaded PID control in MATLAB/Simulink.", f"""
 {hero("MENG 3705 System Dynamics &middot; Fall 2025", TITLES["drone"],
-      "We modeled a quadcopter from first principles, showed that without control it is unstable, then designed a controller that flies it along a 3D spiral.",
+      "We modeled a quadcopter from first principles, showed that without control it is unstable, then designed a controller that flies it along a 3D spiral in simulation.",
       [("Role", "Project Coordinator"), ("Team", "5"), ("Tools", "MATLAB, Simulink")])}
-<div class="cover contain"><img src="../img/drone_2.jpg" alt="Spiral trajectory: reference vs actual, 3D, top and side views"></div>
+<div class="cover contain"><img src="../img/drone_2.jpg" alt="The planned spiral against the simulated flight, in 3D and from above"></div>
 <section class="p-body">
 <h2>What it is</h2>
 <p>The group project for MENG 3705 System Dynamics: model a real system from first principles, then control it. The course is about the method, not the system, so our group of five picked a quadcopter.</p>
 
 <h2>What we built: the model</h2>
-<p>A 1.2 kg quadcopter with 0.23 m arms. We derived its nonlinear equations of motion with Newtonian mechanics (thrust, drag, and an offset centre of gravity), then linearised them about hover. The state-space model is controllable and observable, and open loop it is unstable, so it can't fly without a controller.</p>
+<p>A 1.2 kg quadcopter with 0.23 m arms. We derived its nonlinear equations of motion with Newtonian mechanics (thrust, drag, and an offset center of gravity), then linearized them about hover. The state-space model is controllable and observable, and open loop it is unstable, so it can't fly without a controller.</p>
 
 <h2>What we built: the controller</h2>
 <p>A cascaded PID: an outer loop turns position errors in X, Y and Z into the roll and pitch angles and thrust needed; an inner loop holds those angles. I added angle and input limits with anti-windup, and the motor dynamics.</p>
 {fig("drone_1.jpg", "The full Simulink model: outer loop, inner loop, motor dynamics and the plant.")}
-{fig("drone_5.jpg", "Inside the outer loop: three PIDs turn position errors into pitch, roll and thrust commands.")}
 
 <h2>Results</h2>
 <p>Every axis follows a unit step with under 10% overshoot and stays stable:</p>
@@ -242,15 +236,14 @@ page("drone", "MENG 3705 System Dynamics: nonlinear quadcopter model and cascade
     <tr><td>Roll</td><td class="num">0.77</td><td class="num">3.23</td><td class="num">~0%</td></tr>
   </tbody>
 </table></div>
-<p>Steps in X, Y and Z at the same time behave almost exactly like separate ones, so the axes are well decoupled. On the spiral it drifts wide on the first loop, then tracks the reference closely.</p>
-{fig("drone_3.jpg", "Unit steps in X, Y, Z and yaw, with MATLAB's step metrics.")}
+<p>Steps in X, Y and Z at the same time behave almost exactly like separate ones, so the axes are well decoupled. The spiral is harder. The height follows well, but the drone flies about half a meter wide on every loop: about 3.5 m from the center instead of 3 m. All of these simulations use the linearized model, so they only hold near hover.</p>
+{fig("drone_3.jpg", "Unit steps in X, Y, Z and yaw, from our Simulink model.")}
 
-<h2>What if the centre of gravity moves?</h2>
-<p>We swept the centre of gravity &plusmn;0.3 m in X and Y: 61 &times; 61 = 3,721 cases. The matrix that splits commands between the four rotors stayed well-conditioned in every one (condition number about 10 to 10.8, none ill-conditioned). Performance does get worse at large offsets, and at the extremes the drone goes partly unstable. The gains were tuned by hand, so there is room to optimise them.</p>
-{fig("drone_4.jpg", "Condition number of the rotor-mixing matrix across the centre-of-gravity sweep.")}
+<h2>What if the center of gravity moves?</h2>
+<p>We moved the center of gravity by up to &plusmn;0.3 m in X and Y (61 &times; 61 = 3,721 cases) and checked the matrix that splits commands between the four rotors. It stayed well-conditioned every time (condition number 10 to 10.9). That only means the commands can be split on paper. It doesn't mean the drone can fly: the largest offsets are longer than the 0.23 m arms, so a real drone could not hover there. In the step tests, overshoot and settling time get worse as the offset grows, until the drone goes partly unstable. The gains were tuned by hand, so there is room to optimize them.</p>
 
 <h2>What I did</h2>
-<p>We split the work by who was most interested in, and best at, each part. I was the project coordinator, and I built the drone's mathematical model and the Simulink simulation.</p>
+<p>I was the project coordinator, and I built the drone's mathematical model and the Simulink simulation.</p>
 </section>
 """)
 
@@ -298,15 +291,16 @@ page("rov", "AUC Aquavaders: mechanical team lead for an underwater robot in the
 </ul>
 
 <h2>What I did</h2>
-<p>In my first year I designed the propulsion and buoyancy layout and ran the CFD. As team lead, I split the work, manage the timeline, and coordinate with the software and electronics teams, so that the mechanics, wiring and controls fit together.</p>
+<p>In my first year on the team I designed the propulsion and buoyancy layout and ran the CFD. As team lead, I split the work, manage the timeline, and coordinate with the software and electronics teams, so that the mechanics, wiring and controls fit together.</p>
 
 <h2>This year's redesign</h2>
 <p>Last year's robot had a heavy frame, a housing that cracked, and seals that were hard to get right. So I led a full redesign this season, with those problems as the targets.</p>
 <ul>
   <li><b>Smaller:</b> the thrusters, electronics, camera and gripper now fit in 470 &times; 267 &times; 259 mm. Length, width and height together went from 1,318 to 996 mm, 24% less.</li>
-  <li><b>Lighter plates:</b> I had AI script the finite element runs for 26 load cases and used them to size the HDPE plates. They came out 25% lighter, with a safety factor of about 5 at full thrust.</li>
-  <li><b>One sealed box:</b> the electronics go in a single CNC-machined aluminium box with two O-rings.</li>
+  <li><b>Lighter plates:</b> I sized the HDPE plates from finite element runs of 26 load cases (I had AI write the run scripts). They came out 25% lighter, with a safety factor of about 5 at full thrust.</li>
+  <li><b>One sealed box:</b> the electronics go in a single CNC-machined aluminum box with two O-rings.</li>
 </ul>
+{embed("rov.html", "rov_cad.jpg", "3D model of the 2026&ndash;27 ROV design", "The new layout. Turn it, explode it, or click a part to read about it. The first click loads a few MB. This is the CAD: some parts are still stand-ins, and the robot is not built yet.", wide=True)}
 <p>These are calculated numbers, not test results. We start manufacturing in January 2027, and the pool tests come after that.</p>
 </section>
 """)
@@ -314,13 +308,13 @@ page("rov", "AUC Aquavaders: mechanical team lead for an underwater robot in the
 # ------------------------------------------------------------------ simulator
 page("simulator", "MENG 4778 Microcontrollers and Mechatronics: a force-feedback steering wheel we built, wired and raced with.", f"""
 {hero("MENG 4778 Microcontrollers &amp; Mechatronics &middot; Fall 2026", TITLES["simulator"],
-      "I race in a sim league with friends, and a wheel that pushes back makes it feel like driving. So for our mechatronics project we built one. It plugs in over USB, and we drove it in Automobilista 2 and F1 24.",
+      "I race in a sim league with friends, so for our mechatronics project we built a force-feedback wheel. It plugs in over USB, and we drove it in Automobilista 2 and F1 24.",
       [("Team", "5"), ("Status", "built and working"), ("My part", "CNC, assembly, wiring, debugging")])}
 <div class="cover"><img src="../img/wheel_built.jpg" alt="The finished force-feedback wheel on the lab bench: motor, belt, shaft, electronics and rim"></div>
 <section class="p-body">
 <h2>What it is</h2>
-<p>A wheel without force feedback feels dead: you can't feel the grip go. Ours reads the steering angle, the game works out the forces, and a motor pushes them back into your hands.</p>
-{embed("wheel.html", "wheel_poster.jpg", "3D model of the force-feedback wheel", "This is our SolidWorks assembly. Turn it, take it apart, or press Turn the wheel to see the belt drive move. The rim is adapted from <a href='https://www.thingiverse.com/thing:4058270' target='_blank' rel='noopener'>Formula B1 by bremme</a> (CC BY-NC-SA), and this model is shared under the same licence.")}
+<p>Without force feedback, you can't feel when the car loses grip. Ours reads the steering angle, the game works out the forces, and a motor pushes them back into your hands.</p>
+{embed("wheel.html", "wheel_poster.jpg", "3D model of the force-feedback wheel", "This is our SolidWorks assembly. Turn it, take it apart, or press Turn the wheel to see the belt drive move. The rim is adapted from <a href='https://www.thingiverse.com/thing:4058270' target='_blank' rel='noopener'>Formula B1 by bremme</a> (CC BY-NC-SA), and this model is shared under the same license.")}
 
 <h2>What we built</h2>
 <ul>
@@ -361,13 +355,13 @@ page("turbine", "MENG 4555 Applied Vibration: a model wind turbine tower with a 
 <p>I used Claude for the Arduino code, the test scripts and the model fit, and we checked its results against our measurements.</p>
 
 <h2>Results</h2>
-{kpis(("&minus;68%", "sway at 6.35 Hz, 1.09 &rarr; 0.35 g; our target was 50%"), ("6.44 Hz", "resonance from our model, against 6.40 Hz measured"), ("15", "absorber set-ups tested"))}
-{fig("tower_response.jpg", "Sway of the tower against rotor speed. Grey: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed.")}
-<p>It is not better at every speed. The absorber moves the tower's resonance up to 7.07 Hz, and there it sways more than before (1.50 g against 1.11 g). So it works at the speed we designed for, and the turbine would have to stay below 7 Hz.</p>
+{kpis(("&minus;68%", "sway at 6.35 Hz, 1.09 &rarr; 0.35 g; our target was 50%"), ("6.44 Hz", "resonance from our fitted model, against 6.40 Hz measured"), ("15", "absorber set-ups tested"))}
+{fig("tower_response.jpg", "Sway of the tower against rotor speed. Gray: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed.")}
+<p>It is not better at every speed. The absorber moves the tower's resonance up to 7.07 Hz, and the new peak is higher than the old one (1.50 g against 1.11 g). So it works at the speed we designed for, but above about 6.7 Hz the tower sways more with the absorber than without it.</p>
 
 <h2>Why it moved the peak</h2>
-<p>A well-tuned absorber splits the peak into two smaller ones. Ours was tuned too low, so the tower only felt a stiffer spring and its peak moved up. The clamp that holds the ruler was also not stiff enough, which lowers the absorber's frequency further.</p>
-<p>The tower had a surprise too: its frequency drops as it swings more. A model with a normal spring puts the resonance at 6.54 Hz. We gave it a spring that softens with the swing, fitted it to all the runs together, and got 6.44 Hz.</p>
+<p>A well-tuned absorber splits the peak into two smaller ones. Ours was tuned too low: our fit puts it near 3.5 Hz, and this tower needs about 5.9 Hz. So the tower only felt a stiffer spring, and its peak moved up. The lower peak is still there, at 3 to 4 Hz, but it is too small to stand out. The clamp that holds the ruler was also not stiff enough, which lowers the absorber's frequency further.</p>
+<p>We also found that the tower's frequency drops as it swings more. A model with a normal spring puts the resonance at 6.54 Hz. We gave it a spring that softens with the swing, fitted it to all the runs together, and got 6.44 Hz.</p>
 
 <h2>What is next</h2>
 <p>A ruler tuned near 5.9 Hz with more damping and a stiffer clamp. That is the design that should lower the peak as well.</p>
@@ -385,7 +379,7 @@ page("launcher", "MENG 4779 Electromechanical Systems: a 3D-printed counter-rota
 <p>The group project for MENG 4779 Electromechanical Systems: build a working machine that combines mechanics, motors and PLC control. Our group of five built a tennis ball launcher.</p>
 
 <h2>What we built</h2>
-<p>Two wheels spin in opposite directions and grip the ball between them, so it leaves at the wheels' surface speed. The parts were designed in SolidWorks and 3D printed.</p>
+<p>Two wheels spin in opposite directions and grip the ball between them, so it leaves at about the wheels' surface speed. The parts were designed in SolidWorks and 3D printed.</p>
 <p>It is controlled by PLC ladder logic, written and verified in RSLogix:</p>
 <ul>
   <li>start and stop,</li>
@@ -394,7 +388,7 @@ page("launcher", "MENG 4779 Electromechanical Systems: a 3D-printed counter-rota
 </ul>
 
 <h2>What I did</h2>
-<p>We split the work by who was most interested in, and best at, each part. I was the project coordinator, did the CAD of the launcher, and wrote the PLC ladder logic.</p>
+<p>I was the project coordinator, did the CAD of the launcher, and wrote the PLC ladder logic.</p>
 </section>
 """)
 
@@ -405,8 +399,8 @@ page("villa", "MENG 3446 Project Management: the full project plan for restoring
       [("Role", "Schedule, cost and resources"), ("Team", "5"), ("Tools", "MS Project, Excel")])}
 <section class="p-body">
 <h2>What it is</h2>
-<p>The group project for MENG 3446 Project Management: plan a real job from start to finish. Our group of five planned the restoration of an abandoned single-storey villa: renovate the 300 m&sup2; house, redo the 2,000 m&sup2; garden and build a 30 m&sup3; pool, within 9 million EGP and with no one hurt.</p>
-{kpis(("8.29M", "EGP baseline budget, under the 9M cap"), ("58", "working days in the baseline schedule"), ("16", "risks scored, each with a response"), ("4", "work packages: finishing, landscape, electrical, pool"))}
+<p>The group project for MENG 3446 Project Management: plan a real job from start to finish. Our group of five planned the restoration of an abandoned single-story villa: renovate the 300 m&sup2; house, redo the 2,000 m&sup2; garden and build a 30 m&sup3; pool, within 9 million EGP and without injuries.</p>
+{kpis(("8.29M", "EGP baseline budget, under the 9M cap"), ("58", "days in the baseline schedule, weekends included"), ("16", "risks scored, each with a response"), ("4", "work packages: finishing, landscape, electrical, pool"))}
 
 <h2>What we built</h2>
 <p>The plan covers the whole project: the work breakdown, the schedule, the cost and resource plans, a risk register, a quality plan, and the procurement, communication and stakeholder plans.</p>
@@ -414,10 +408,10 @@ page("villa", "MENG 3446 Project Management: the full project plan for restoring
 <p>The 16 risks were scored by likelihood and impact and each got a response: 5 eliminated, 3 reduced, 4 passed on (for example to suppliers), and 4 accepted with a contingency.</p>
 
 <h2>What I did</h2>
-<p>We split the work by who was most interested in, and best at, each part. I built the schedule, the cost plan and the resource plans: every task with its duration and predecessors in MS Project, then how many of each trade we need each day and how much is spent each day.</p>
-{fig("villa_gantt.jpg", "The Gantt chart: the four work packages and their tasks over the 58 days.")}
-{fig("villa_res.jpg", "Resource profiles: how many workers of each trade are needed each day (general workers, pool engineer, electricians, painters, gardeners, plumbers).")}
-{fig("villa_cost.jpg", "The cost profile: daily spending, in thousands. Most of the money goes out in the last two weeks, during finishing.")}
+<p>I built the schedule, the cost plan and the resource plans: every task with its duration and predecessors in MS Project, then how many of each trade we need each day and how much is spent each day.</p>
+{fig("villa_gantt.jpg", "The schedule by work package. Behind it are 58 single tasks, each with its own duration, cost and crew.")}
+{fig("villa_res.jpg", "How many workers of each trade the plan needs each day. General workers peak at 18.")}
+{fig("villa_cost.jpg", "How much is spent each day. The biggest item is the furniture, EGP 2.5M near the end.")}
 </section>
 """)
 
@@ -435,26 +429,33 @@ page("gym", "ENGR 3222 Engineering Economy: three ways to fit out a gym, compare
   <li><b>A mid-range machine gym</b> (EGP 2.39M).</li>
   <li><b>A full machine gym with private coaching</b> (EGP 3.03M): the most expensive, with the most income per year.</li>
 </ul>
-{fig("gym_cashflow.jpg", "The full machine gym as a cash flow: EGP 3.03M up front, about 1.40M a year for 10 years, and 0.51M back when the equipment is sold.")}
+<p>The full gym, for example, costs EGP 3.03M up front, brings in about 1.40M a year for 10 years, and gets 0.51M back when the equipment is sold.</p>
 
 <h2>Does each option pay off?</h2>
-<p>We needed at least a 23% return a year (the MARR) and checked each option six ways: present, annual and future worth, rate of return, payback and benefit/cost ratio. All three pass every test.</p>
+<p>We needed at least a 23% return a year (the MARR) and checked each option six ways: present, annual and future worth, rate of return, discounted payback and benefit/cost ratio. All three pass every test.</p>
 <div class="table-wrap"><table>
-  <thead><tr><th>Option</th><th class="num">Investment (EGP)</th><th class="num">Present worth (EGP)</th><th class="num">Return</th><th class="num">Payback (years)</th><th class="num">B/C</th></tr></thead>
+  <thead><tr><th>Option</th><th class="num">Investment (EGP)</th><th class="num">Present worth (EGP)</th><th class="num">Return</th><th class="num">Discounted payback (years)</th><th class="num">B/C</th></tr></thead>
   <tbody>
-    <tr><td>Free weights</td><td class="num">1.75M</td><td class="num">1.05M</td><td class="num">40.4%</td><td class="num">3.4</td><td class="num">1.07</td></tr>
-    <tr><td>Mid-range machines</td><td class="num">2.39M</td><td class="num">1.75M</td><td class="num">44.1%</td><td class="num">3.4</td><td class="num">1.14</td></tr>
+    <tr><td>Free weights</td><td class="num">1.75M</td><td class="num">1.05M</td><td class="num">40.4%</td><td class="num">3.9</td><td class="num">1.07</td></tr>
+    <tr><td>Mid-range machines</td><td class="num">2.39M</td><td class="num">1.75M</td><td class="num">44.1%</td><td class="num">3.5</td><td class="num">1.14</td></tr>
     <tr><td>Full machines + coaching</td><td class="num">3.03M</td><td class="num">2.36M</td><td class="num">45.4%</td><td class="num">3.3</td><td class="num">1.23</td></tr>
   </tbody>
 </table></div>
+{fig("gym_payback.jpg", "The running total for each option, with later money counted as worth less. Each line crosses zero in its payback year.")}
 
 <h2>Is the extra money worth it?</h2>
-<p>When every option passes, the real question is whether each step up in cost earns its keep. Going from free weights to mid-range machines costs EGP 640,000 more and earns 54% a year on it. Going from mid-range to the full gym costs another 640,000 and earns 50%. Both beat 23%, so the full machine gym wins.</p>
-{fig("gym_incremental.jpg", "The incremental rate-of-return analysis: each extra EGP 640,000 earns well above the 23% minimum.")}
+<p>All three pass, so the next question is whether each step up in cost is worth it. Going from free weights to mid-range machines costs EGP 640,000 more and earns 54% a year on it. Going from mid-range to the full gym costs another 640,000 and earns 50%. Both beat 23%, so the full machine gym wins.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Step up</th><th class="num">Extra cost (EGP)</th><th class="num">Extra income a year (EGP)</th><th class="num">Return on the extra</th></tr></thead>
+  <tbody>
+    <tr><td>Free weights to mid-range</td><td class="num">640,000</td><td class="num">350,061</td><td class="num">54.1%</td></tr>
+    <tr><td>Mid-range to full gym</td><td class="num">640,000</td><td class="num">324,269</td><td class="num">50.0%</td></tr>
+  </tbody>
+</table></div>
 
 <h2>What could change the answer</h2>
 <p>We moved every input from &minus;100% to +100% and watched the present worth of the full gym. Membership fees dominate. Reading the chart, if membership income came in about 20% below plan, the gym would no longer earn its 23%. Rent and staff come next. The full gym and the mid-range gym are also close (45% against 44%), so the choice rests mostly on filling the memberships.</p>
-{fig("gym_sensitivity.jpg", "Sensitivity of the full machine gym's present worth to each input. Membership (the steep blue line) matters far more than anything else.")}
+{fig("gym_sensitivity.jpg", "What happens to the full gym if one input is 20% above or below our plan. Values are read from our report&rsquo;s sensitivity chart.")}
 
 <h2>What I did</h2>
 <p>I built the Excel financial model: every revenue and cost line, year by year, for each option, and from it the present, annual and future worth, the rate of return, payback, benefit/cost, the incremental analysis and the sensitivity chart.</p>
@@ -476,8 +477,8 @@ page("oil", "ECON 4051 midterm paper: why oil wealth held back the Gulf's labor 
   <li><b>The rentier state:</b> a government that lives on oil rents, not taxes, buys loyalty with well-paid public jobs and subsidies. But that is a choice, not something oil forces: the same money could go into a sovereign wealth fund instead.</li>
 </ul>
 
-<h2>Policy, not oil</h2>
-<p>Norway put its oil revenue into the world's largest sovereign wealth fund and kept it out of the job market. The money pays for pensions and social security, wages stay grounded, and private jobs stay attractive. The Gulf passes its oil wealth on through public jobs, so young nationals wait for a government post instead of joining the private sector. With populations still growing fast, that model can't keep up.</p>
+<h2>What Norway did differently</h2>
+<p>Norway put its oil revenue into the world's largest sovereign wealth fund and kept it out of the job market. Some of the returns go into the state budget, which pays for things like pensions and social security. Wages stay grounded, and private jobs stay attractive. The Gulf passes its oil wealth on through public jobs, so young nationals wait for a government post instead of joining the private sector. With populations still growing fast, that model can't keep up.</p>
 
 <h2>What I propose</h2>
 <ul>
@@ -490,7 +491,7 @@ page("oil", "ECON 4051 midterm paper: why oil wealth held back the Gulf's labor 
 
 page("subsidies", "ECON 4051 final paper: blanket subsidies or targeted cash transfers in the Middle East, and a mixed, gradual reform path for Egypt.", f"""
 {hero("ECON 4051 &middot; Spring 2026 &middot; final paper", TITLES["subsidies"],
-      "Are targeted cash transfers always better than blanket subsidies? Not always. It depends on the country, and Egypt needs both.",
+      "Targeted cash transfers aren't always better than blanket subsidies. It depends on the country, and I argue that Egypt needs both.",
       [("Type", "Solo paper"), ("Region", "Middle East and North Africa"), ("Case", "Egypt")])}
 <section class="p-body">
 <h2>The question</h2>
@@ -500,7 +501,7 @@ page("subsidies", "ECON 4051 final paper: blanket subsidies or targeted cash tra
 <p>A subsidy needs no way of identifying who is poor, so it works in countries with weak administration and widespread poverty. Some goods even target themselves: Egypt's baladi bread is eaten mostly by poorer families, so most of that subsidy reaches them.</p>
 <p>Energy is the opposite. Richer households have bigger homes, more appliances and more cars, so they use more fuel and electricity and collect most of the subsidy. And a lower price makes everyone use more, which the government also pays for.</p>
 {fig("econ_subsidy_quantity.jpg", "A subsidy shifts supply to the right: the price falls from P to P&prime; and P&Prime;, and consumption rises from Q to Q&prime; and Q&Prime;.")}
-{fig("econ_subsidy_burden.jpg", "What it costs: blue is what the government pays on the original consumption; red is the extra it pays because the subsidy made people consume more.")}
+{fig("econ_subsidy_burden.jpg", "What it costs: blue is what the government pays on the original consumption; red is the extra it pays because the subsidy made people consume more. Green and pink are what consumers pay.")}
 
 <h2>Cash transfers: better targeted, if the targeting works</h2>
 <p>Egypt's Takaful and Karama program picks households with a proxy means test: a regression model on assets, housing and household data, since many incomes are informal and hard to measure.</p>
@@ -525,25 +526,25 @@ def gallery(pics):
 
 page("cad", "Personal Fusion 360 projects: a Formula 1 car, a V10 hybrid engine and a GE90 jet engine.", f"""
 {hero("Personal projects &middot; Fusion 360 &middot; 2024&ndash;2025", TITLES["cad"],
-      "I wanted to learn CAD, and it is easier to keep going when you are building something you enjoy. So I taught myself Fusion 360 on an F1 car, and it went from there: an engine for it, and then a jet engine.",
-      [("Hours", "50+ on the car alone"), ("Tool", "Fusion 360"), ("Self-taught", "yes")])}
+      "I wanted to learn CAD, so I taught myself Fusion 360 by modeling an F1 car. Then I made an engine for it, and then a jet engine.",
+      [("Hours", "50+ on the car alone"), ("Tool", "Fusion 360")])}
 <section class="p-body">
 <h2 id="f1">Formula 1 car</h2>
 <p class="tile-meta">January&ndash;May 2024</p>
 <p><b>Why:</b> I wanted to learn CAD properly, and an F1 car was the obvious thing to learn it on, since it is what I enjoy most.</p>
-<p><b>What is modelled:</b> the whole car, from scratch, over 20 versions and 50+ hours: diffusers, Venturi tunnels, multi-element wings and suspension.</p>
+<p><b>What is modeled:</b> the whole car, from scratch, over 20 versions and 50+ hours: diffusers, Venturi tunnels, multi-element wings and suspension.</p>
 {gallery([("f1car_side2.jpg", "Side"), ("f1car_front.jpg", "Front"), ("f1car_top.jpg", "Top"), ("f1car_nose.jpg", "Nose and cockpit")])}
 
 <h2 id="v10">F1 V10 hybrid engine</h2>
 <p class="tile-meta">July&ndash;November 2024</p>
 <p><b>Why:</b> I was disappointed by the 2026 engine rules, so I drew the engine I would have liked instead, as a concept.</p>
-<p><b>What is modelled:</b> a naturally aspirated V10 with an MGU-K hybrid motor, over 1,000 components, aimed at about 20,000 RPM and about 950 hp. Joints in Fusion 360 simulate the engine's motion.</p>
+<p><b>What is modeled:</b> a naturally aspirated V10 with an MGU-K hybrid motor, over 1,000 components, aimed at about 20,000 RPM and about 950 hp. Joints in Fusion 360 simulate the engine's motion.</p>
 {gallery([("v10_car.jpg", "The engine in the car"), ("v10_block.jpg", "Pistons and gears"), ("v10_mguk.jpg", "MGU-K motor"), ("v10_front.jpg", "Front")])}
 
 <h2 id="ge90">GE90 jet engine</h2>
 <p class="tile-meta">December 2024&ndash;January 2025</p>
-<p><b>Why:</b> I'm a bit of an aviation geek, and the GE90 is just a really cool engine.</p>
-<p><b>What is modelled:</b> the Boeing 777's engine, from fan to nozzle: the multi-stage compressor and turbine, the bypass ratio and the combustor.</p>
+<p><b>Why:</b> I've always liked planes, and the GE90 is a really cool engine.</p>
+<p><b>What is modeled:</b> one of the Boeing 777's engines, from fan to nozzle, with the multi-stage compressor and turbine and the combustor.</p>
 {gallery([("ge90_section.jpg", "Section"), ("ge90_nacelle.jpg", "Nacelle and fan"), ("ge90_core.jpg", "Core"), ("ge90_cutaway.jpg", "Cutaway")])}
 </section>
 """)
