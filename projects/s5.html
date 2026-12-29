@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Five-axis 3D printer (S5) | Omar Swellam</title>
-<meta name="description" content="Senior thesis: a five-axis 3D printer and the slicer that curves its layers for less support or more strength.">
+<meta name="description" content="Senior thesis: a five-axis 3D printer and the slicer that curves its layers so parts need less support.">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
 <section class="p-hero">
   <p class="kicker">Senior thesis &middot; 2026&ndash;2027</p>
   <h1>Five-axis 3D printer (S5)</h1>
-  <p class="lead">A 3D printer whose bed tilts, and the software that curves each layer, so a part needs less support material or should come out stronger where it is pulled.</p>
+  <p class="lead">A 3D printer whose bed tilts, and the software that curves each layer, so a part needs less support material.</p>
   <div class="facts"><span>Role <b>Thesis Coordinator</b></span><span>Team <b>5</b></span><span>Tools <b>Python, FEA, RepRapFirmware</b></span></div>
 </section>
 <div class="pairs">
@@ -50,7 +50,7 @@
 <p class="note">How to read these: each picture is the part cut through the middle. The dark lines are every 10th layer, the way the nozzle builds it up from the bed (the gray bar). Red is support material. Both are from an early run of the slicer.</p>
 <section class="p-body">
 <h2>What it is</h2>
-<p>My senior thesis, with a team of five: a five-axis 3D printer and the slicer that drives it. A normal printer stacks flat layers. Anything that hangs out more than about 45&deg; has too little under it, so the slicer adds support material that is printed and then thrown away. Flat layers are also weak in one direction: a part pulled across its layers breaks along them.</p>
+<p>My senior thesis, with a team of five: a five-axis 3D printer and the slicer that drives it. A normal printer stacks flat layers. Anything that hangs out more than about 45&deg; has too little under it, so the slicer adds support material that is printed and then thrown away.</p>
 <p>A five-axis printer can tilt the part while it prints (ours is designed to tilt 47.5&deg; in every direction), so the layers don't have to be flat. The hard part is the software: deciding how the layers should curve and making sure the nozzle never hits the part or the bed.</p>
 <figure><img src="../img/s5_print.webp" alt="Animation of the S5 printer&rsquo;s bed tilting while it prints a coil" loading="lazy"><figcaption>A coil (a small spring) printed in S5&rsquo;s Machine view: the bed tilts and moves on its three poles while the nozzle lays the curved layers. This is the slicer&rsquo;s simulation; the printer itself is not built yet.</figcaption></figure>
 
@@ -63,27 +63,12 @@
 <p>In December I redesigned the whole machine. The version in our first thesis report tilts between 42&deg; and 58&deg; depending on the direction. This one reaches 47.5&deg; whichever way it leans, takes up 32% less space without its housing (194 to 132 liters), and is designed around parts we can buy in Egypt. The CAD is written as Python scripts, so when one size changes, everything that touches it updates and gets checked for collisions again.</p>
 
 <h2>The slicer</h2>
-<p>Each part on the plate gets one of two modes:</p>
-<ul>
-  <li><b>Low support:</b> the layers curve around the overhangs, so less of the part hangs over air.</li>
-  <li><b>Strength:</b> a finite element analysis (FEA) of the part under its loads finds where it is pulled hardest, and the layers curve so the pull runs along them, not across.</li>
-</ul>
-<p>Then it checks every move for collisions with the tilted bed, fixes the ones it finds, and hands the curved layers to CuraEngine for the actual toolpaths. The printer will run RepRapFirmware 3.6.3 on a Duet 3. We added the machine's five-axis kinematics to it, so the slicer and the printer use the same math. So far the firmware has only been tested on a PC. Saving G-code refuses any file the printer would stop on, and lists the moves that would cause it.</p>
+<p>The slicer curves the layers around the overhangs, so less of the part hangs over air. Then it checks every move for collisions with the tilted bed, fixes the ones it finds, and hands the curved layers to CuraEngine for the actual toolpaths. The printer will run RepRapFirmware 3.6.3 on a Duet 3. We added the machine's five-axis kinematics to it, so the slicer and the printer use the same math. So far the firmware has only been tested on a PC. Saving G-code refuses any file the printer would stop on, and lists the moves that would cause it.</p>
 
-<h2>Results: support</h2>
+<h2>Results</h2>
 <p>We sliced 42 test parts with S5 and with normal flat layers, using the same machine profile. These are simulations. Nothing has been printed on the machine yet.</p>
 <div class="kpis"><div><b>&minus;66%</b><span>support material, 35.8 &rarr; 12.0 g over 42 parts</span></div><div><b>21</b><span>parts need no support at all, against 6 with flat layers</span></div><div><b>47&deg;</b><span>largest tilt used; 17 parts were tilted</span></div><div><b>0</b><span>collisions in the simulated moves</span></div></div>
 <p>Not every part improves. S5 needed less support on 32 parts and more on 2, and 4 parts still fail our checks. Our own target was 75% less support, so there is work left.</p>
-
-<h2>Results: strength</h2>
-<div class="pairs"><div class="pair">
-  <div class="ba">
-    <figure><img src="../img/s5_arm_flat.jpg" alt="Angled support arm, flat layers" loading="lazy"><span class="tag l">Flat</span></figure>
-    <figure><img src="../img/s5_arm_s5.jpg" alt="Angled support arm, S5 curved layers" loading="lazy"><span class="tag l">S5</span></figure>
-  </div>
-  <h3>Angled support arm</h3><p>The base is bolted down and a weight hangs on the far end (orange arrow). Red is where the arm is pulled hard across its layers, the direction a print breaks in. Flat (left): the layers cut straight across the arm. S5 (right), same part, same way up: the layers curve along the arm, and the share of the pull that crosses the layers drops from 35% to 16%.</p>
-</div></div>
-<p>In an earlier test on 8 strength parts, the stress pulling across the layers went down on 7, by up to 56%. The single most-stressed spot improves less (about 8% on this arm), and these are simulations: the printer isn't built yet, so nothing has been break-tested.</p>
 
 <h2>What is next</h2>
 <p>We build the printer and test it next semester. Then we can compare the simulations with real prints.</p>
