@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Underwater robot (ROV) | Omar Swellam</title>
 <meta name="description" content="AUC Aquavaders: mechanical team lead for an underwater robot in the MATE ROV competition.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +16,7 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="../index.html">Omar Swellam</a>
-    <nav class="links" style="display:flex">
+    <nav class="links inline">
       <a href="../index.html#projects">All projects</a>
       <a class="btn small" href="../Omar_Swellam_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
@@ -49,17 +50,26 @@
 
 <h2>What I did</h2>
 <p>In my first year I designed the propulsion and buoyancy layout and ran the CFD. As team lead, I split the work, manage the timeline, and coordinate with the software and electronics teams, so that the mechanics, wiring and controls fit together.</p>
+
+<h2>This year's redesign</h2>
+<p>Last year's robot had a heavy frame, a housing that cracked, and seals that were hard to get right. So I led a full redesign this season, with those problems as the targets.</p>
+<ul>
+  <li><b>Smaller:</b> the thrusters, electronics, camera and gripper now fit in 470 &times; 267 &times; 259 mm. Length, width and height together went from 1,318 to 996 mm, 24% less.</li>
+  <li><b>Lighter plates:</b> I had AI script the finite element runs for 26 load cases and used them to size the HDPE plates. They came out 25% lighter, with a safety factor of about 5 at full thrust.</li>
+  <li><b>One sealed box:</b> the electronics go in a single CNC-machined aluminium box with two O-rings.</li>
+</ul>
+<p>These are calculated numbers, not test results. We start manufacturing in January 2027, and the pool tests come after that.</p>
 </section>
 <nav class="next">
-  <a href="pawl.html">&larr; Previous<b>Ratchet pawl design search</b></a>
-  <a href="simulator.html">Next &rarr;<b>Force-feedback driving simulator</b></a>
+  <a href="pawl.html">&larr; Previous<b>Micro linear actuators</b></a>
+  <a href="fem.html">Next &rarr;<b>Finite element analysis (Abaqus)</b></a>
 </nav>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:Omar-swellam@aucegypt.edu">Omar-swellam@aucegypt.edu</a></p>
-    <p>Built with the help of Claude (Anthropic). All projects and results are my own work.</p>
+    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
   </div>
 </footer>
 

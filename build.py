@@ -8,14 +8,15 @@ ROOT = Path(__file__).parent
 EMAIL = "Omar-swellam@aucegypt.edu"
 
 # order = the "previous / next" chain at the bottom of each page
-ORDER = ["s5", "fem", "drone", "pawl", "rov", "simulator", "launcher", "villa", "cad", "gym", "oil", "subsidies"]
+ORDER = ["s5", "simulator", "pawl", "rov", "fem", "drone", "turbine", "launcher", "villa", "cad", "gym", "oil", "subsidies"]
 TITLES = {
     "s5": "Five-axis 3D printer (S5)",
     "fem": "Finite element analysis (Abaqus)",
     "drone": "Quadcopter modeling and control",
-    "pawl": "Ratchet pawl design search",
+    "pawl": "Micro linear actuators",
     "rov": "Underwater robot (ROV)",
-    "simulator": "Force-feedback driving simulator",
+    "simulator": "Force-feedback steering wheel",
+    "turbine": "Wind turbine vibration absorber",
     "launcher": "Smart tennis ball launcher",
     "villa": "Villa restoration project plan",
     "gym": "Which gym to open?",
@@ -35,6 +36,7 @@ def page(slug, desc, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITLES[slug]} | Omar Swellam</title>
 <meta name="description" content="{desc}">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,7 +47,7 @@ def page(slug, desc, body):
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="../index.html">Omar Swellam</a>
-    <nav class="links" style="display:flex">
+    <nav class="links inline">
       <a href="../index.html#projects">All projects</a>
       <a class="btn small" href="../Omar_Swellam_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
@@ -64,7 +66,7 @@ def page(slug, desc, body):
 <footer class="foot">
   <div class="wrap foot-in">
     <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-    <p>Built with the help of Claude (Anthropic). All projects and results are my own work.</p>
+    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
   </div>
 </footer>
 
@@ -96,6 +98,14 @@ def ba(name, title, text):
 </div>"""
 
 
+def embed(src, poster, title, cap, wide=False):
+    """3D model: only the picture loads; the model loads when the button is clicked (see script.js)"""
+    return f"""<figure class="embed{" wide" if wide else ""}" data-src="../3d/{src}" data-title="{title}">
+  <div class="embed-box"><img src="../img/{poster}" alt="{title}" loading="lazy"><button class="btn">Open the 3D model</button></div>
+  <figcaption>{cap}</figcaption>
+</figure>"""
+
+
 def hero(kicker, title, lead, facts):
     f = "".join(f"<span>{k} <b>{v}</b></span>" for k, v in facts)
     return f"""<section class="p-hero">
@@ -110,69 +120,70 @@ def hero(kicker, title, lead, facts):
 page("s5", "Senior thesis: a five-axis 3D printer and the slicer that curves its layers for less support or more strength.", f"""
 {hero("Senior thesis &middot; 2026&ndash;2027", TITLES["s5"],
       "A 3D printer whose bed tilts, and the software that curves each layer, so a part needs less support material or comes out stronger where it is pulled.",
-      [("Role", "Thesis Coordinator"), ("Team", "5"), ("Tools", "Python, FEA, CuraEngine, RepRapFirmware")])}
+      [("Role", "Thesis Coordinator"), ("Team", "5"), ("Tools", "Python, FEA, RepRapFirmware")])}
 <div class="pairs">
 {ba("mushroom", "Mushroom cap", "Flat: the cap hangs out over air, so everything in red has to be printed as support (about 2.2 g) and thrown away. S5: the layers bend up into the cap, so each layer sits on the one before it, the overhang area drops from 724 to 1 mm&sup2;, and no support is printed.")}
 {ba("capital", "Column capital", "Flat: the wide top hangs out past the column and needs support all round. S5: the top layers curve, the overhang area drops from 452 to 0 mm&sup2;, and it prints with no support at all.")}
 </div>
-<p class="note">How to read these: each picture is the part cut through the middle. The dark lines are every 10th layer, the way the nozzle builds it up from the bed (the grey bar). Red is support material.</p>
+<p class="note">How to read these: each picture is the part cut through the middle. The dark lines are every 10th layer, the way the nozzle builds it up from the bed (the grey bar). Red is support material. Both are from an early run of the slicer.</p>
 <section class="p-body">
 <h2>What it is</h2>
-<p>My senior thesis: a five-axis 3D printer, built by a team of five, and the slicer that drives it. A normal printer stacks flat layers. Anything that hangs out more than about 45&deg; has nothing under it, so the slicer adds support material that is printed and then thrown away. Flat layers are also weak in one direction: a part pulled across its layers breaks along them.</p>
-<p>A five-axis printer can tilt the part while it prints (our bed tilts up to 45&deg;), so the layers don't have to be flat. The hard part is the software: deciding how the layers should curve and making sure the nozzle never hits the part or the bed.</p>
+<p>My senior thesis, with a team of five: a five-axis 3D printer and the slicer that drives it. A normal printer stacks flat layers. Anything that hangs out more than about 45&deg; has nothing under it, so the slicer adds support material that is printed and then thrown away. Flat layers are also weak in one direction: a part pulled across its layers breaks along them.</p>
+<p>A five-axis printer can tilt the part while it prints (ours is designed to tilt 47.5&deg; in every direction), so the layers don't have to be flat. The hard part is the software: deciding how the layers should curve and making sure the nozzle never hits the part or the bed.</p>
 {fig("s5_print.webp", "A coil (a small spring) printed in S5&rsquo;s Machine view: the bed tilts and moves on its three poles while the nozzle lays the curved layers. This is the slicer&rsquo;s simulation; the printer itself is not built yet.", "Animation of the S5 printer&rsquo;s bed tilting while it prints a coil")}
 
-<h2>What we built</h2>
+<h2>The machine</h2>
+{embed("printer.html", "printer_poster.jpg", "3D model of the S5 five-axis printer", "Turn it, tilt the bed and take it apart. The first click loads a few MB. This is the CAD; the printer is not built yet.", wide=True)}
+<p>The bed sits on three ball joints, and each one rides on its own motorised screw. Move the three together and the bed goes up and down. Move them apart and it tilts.</p>
+<p>In December I redesigned the whole machine. The version in our first thesis report tilts between 42&deg; and 58&deg; depending on the direction. This one reaches 47.5&deg; whichever way it leans, takes up 32% less space without its housing (194 to 132 litres), and is designed around parts we can buy in Egypt. The CAD is written as Python scripts, so when one size changes, everything that touches it updates and gets checked for collisions again.</p>
+
+<h2>The slicer</h2>
 <p>Each part on the plate gets one of two modes:</p>
 <ul>
   <li><b>Low support:</b> the layers curve around the overhangs, so less of the part hangs over air.</li>
   <li><b>Strength:</b> a finite element analysis (FEA) of the part under its loads finds where it is pulled hardest, and the layers curve so the pull runs along them, not across.</li>
 </ul>
-<p>Then it checks every move for collisions with the tilted bed, fixes the ones it finds, and hands the curved layers to CuraEngine for the actual toolpaths. The printer runs RepRapFirmware 3.6.3 on a Duet 3, and I added the machine's five-axis kinematics to it, so the slicer and the printer use the same maths. Saving G-code refuses any file the printer would stop on, and lists the moves that would cause it.</p>
+<p>Then it checks every move for collisions with the tilted bed, fixes the ones it finds, and hands the curved layers to CuraEngine for the actual toolpaths. The printer runs RepRapFirmware 3.6.3 on a Duet 3. I had AI coding agents add the machine's five-axis kinematics to it, so the slicer and the printer use the same maths. Saving G-code refuses any file the printer would stop on, and lists the moves that would cause it.</p>
 
 <h2>Results: support</h2>
-<p>We compare S5 against normal flat slicing on a benchmark of 40 test parts, same print settings, same printer profile.</p>
-{kpis(("&minus;35%", "support material, 32.1 &rarr; 21.0 g over 40 parts"), ("14", "parts that need no support at all"), ("&minus;57%", "overhang area that needs support"), ("0", "collisions in the final toolpaths"))}
-<p>The parts that gained the most:</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Part</th><th class="num">Flat support (g)</th><th class="num">S5 support (g)</th></tr></thead>
-  <tbody>
-    <tr><td>Flared vase</td><td class="num">3.52</td><td class="num">0</td></tr>
-    <tr><td>Wide cone</td><td class="num">3.09</td><td class="num">0</td></tr>
-    <tr><td>Flat mushroom</td><td class="num">2.13</td><td class="num">0</td></tr>
-    <tr><td>Round mushroom cap</td><td class="num">1.44</td><td class="num">0</td></tr>
-    <tr><td>Big T</td><td class="num">1.34</td><td class="num">0</td></tr>
-    <tr><td>Flag cantilever</td><td class="num">0.98</td><td class="num">0</td></tr>
-    <tr><td>Goblet (45&deg; flare)</td><td class="num">0.93</td><td class="num">0</td></tr>
-    <tr><td>Spiral ramp tower</td><td class="num">0.87</td><td class="num">0.01</td></tr>
-    <tr><td>T shape</td><td class="num">0.70</td><td class="num">0</td></tr>
-    <tr><td>Tree branches</td><td class="num">0.53</td><td class="num">0</td></tr>
-  </tbody>
-</table></div>
-<p>Not every part improves. On a few (an umbrella, a shelf bracket) flat slicing still needs less support, and the 40-part totals above include them.</p>
+<p>We sliced 42 test parts with S5 and with normal flat layers, using the same machine profile. These are simulations. Nothing has been printed on the machine yet.</p>
+{kpis(("&minus;66%", "support material, 35.8 &rarr; 12.0 g over 42 parts"), ("21", "parts need no support at all, against 6 with flat layers"), ("47&deg;", "largest tilt used; 17 parts were tilted"), ("0", "collisions in the simulated moves"))}
+<p>Not every part improves. S5 needed less support on 32 parts and more on 2, and 4 parts still fail our checks. Our own target was 75% less support, so there is work left.</p>
 
 <h2>Results: strength</h2>
 <div class="pairs">{ba("arm", "Angled support arm", "The base is bolted down and a weight hangs on the far end (orange arrow). Red is where the arm is pulled hard across its layers, the direction a print breaks in. Flat (left): the layers cut straight across the arm. S5 (right), same part, same way up: the layers curve along the arm, and the share of the pull that crosses the layers drops from 35% to 16%.")}</div>
-<p>On 8 strength test parts, the stress pulling across the layers went down on 7, by up to 56%. The single most-stressed spot improves less (about 8% on this arm), and these are simulations: the printer isn't built yet, so nothing has been break-tested.</p>
+<p>In an earlier test on 8 strength parts, the stress pulling across the layers went down on 7, by up to 56%. The single most-stressed spot improves less (about 8% on this arm), and these are simulations: the printer isn't built yet, so nothing has been break-tested.</p>
+
+<h2>What is next</h2>
+<p>We build the printer and test it next semester. That is when the simulated numbers meet a real print.</p>
 
 <h2>What I did</h2>
 <p>We split the thesis by who is most interested in, and best at, each part. Mine:</p>
 <ul>
   <li>Coordinate the team of five since September 2026: split the tasks, set the weekly priorities and keep the progress log.</li>
-  <li>Built the slicer and the firmware kinematics. I worked with several AI coding agents on a shared task board: they claim tasks and log results, and I review and test their work before it is accepted.</li>
-  <li>Used agentic AI to build a simple mass-spring-damper model of the printer that predicts its vibration in seconds; its loads feed the FEA checks of the critical brackets.</li>
+  <li>Built the slicer with one teammate, and directed the firmware changes. We used several AI coding agents on a shared task board for both: they claim tasks and log results, and I review and test their work before it is accepted.</li>
+  <li>Used AI coding agents to build a simple mass-spring-damper model that predicts the printer's vibration in seconds. It is tuned to finite element runs, and its natural frequencies were 8% off on average on runs it had not seen. We used these results to choose the input shaping: a ZVD shaper at 35 Hz, to cancel the two main frame-sway modes. We haven't tested it on the printer yet.</li>
+  <li>Redesigned the machine in December 2026, the version in the 3D model above.</li>
 </ul>
 </section>
 """)
 
 # ------------------------------------------------------------------ FEM
-page("fem", "MENG 4553 Finite Element Methods in Abaqus: a three-tier submodel chain that resolves a sharp corner within a 1,000-node license, plus thermo-plastic necking.", f"""
+page("fem", "MENG 4553 Finite Element Methods in Abaqus: a metal-cutting study with adaptive meshing, a three-tier submodel chain that resolves a sharp corner within a 1,000-node license, plus thermo-plastic necking.", f"""
 {hero("MENG 4553 Finite Element Methods &middot; Fall 2026", TITLES["fem"],
-      "Finite element work in Abaqus for MENG 4553: a sharp-corner submodel study, a thermo-plastic necking lab and a final project. The highlight: our license only allows 1,000 nodes per model, so to see the stress at a sharp corner I zoomed in three times, each model feeding the next.",
-      [("Software", "Abaqus + Python"), ("Load", "10 kN"), ("Status", "final project in progress")])}
-<div class="cover contain"><img src="../img/fem_1.jpg" alt="Von Mises stress in the three submodel tiers"></div>
+      "Finite element work in Abaqus for MENG 4553: a metal-cutting study, a sharp-corner submodel study and a necking lab. Our license only allows 1,000 nodes per model, so most of the work is getting an answer you can trust out of a small mesh.",
+      [("Software", "Abaqus + Python"), ("Limit", "1,000 nodes per model"), ("Final project", "solo")])}
+<div class="cover contain"><img src="../img/fem_ale.jpg" alt="Simulated metal cut, without and with adaptive meshing, coloured by plastic strain"></div>
 <section class="p-body">
-<h2>Highlight: a sharp corner in 1,000 nodes</h2>
+<h2>Final project: what decides the result of a simulated metal cut?</h2>
+<p>When you simulate a cut, the chip stretches the elements until they are badly distorted. Adaptive (ALE) meshing keeps smoothing the mesh while it deforms. The project was about whether it helps. I also wanted to know which settings of the model decide the answer.</p>
+<p>I simulated cutting AISI 4340 steel in Abaqus/Explicit, with plasticity and damage. Changing one setting at a time gave no clear picture. So I ran a designed experiment, where many settings change together in a planned pattern, and analysed it with ANOVA. AI scripted the runs and the analysis.</p>
+{kpis(("96", "runs, 92 of them finished"), ("15", "settings tested"), ("&minus;161 N", "thrust force when friction drops from 0.4 to 0.1"), ("11.0 &rarr; 3.5", "element aspect ratio (95th percentile) with ALE, at the given settings"))}
+<p>Friction was the only setting that affected everything: both cutting forces, how long the chip stays on the tool, and how far it lifts off. The largest effect on the main cutting force came from a numerical setting (hourglass control), not from the material, so the force values need care. Adaptive meshing makes the mesh much cleaner, but on its own it had no significant effect on any of the four results.</p>
+{fig("fem_anova.jpg", "Effect of each setting on the four results. Blue bars are significant (p &lt; 0.05), grey bars are not.")}
+<p>What this doesn't show: each setting was tested at only two values. I had no cutting test to compare against, so the model isn't validated, and the chip doesn't curl the way a real one does.</p>
+
+<h2>A sharp corner in 1,000 nodes</h2>
 <p>The part is a stepped plate under 10 kN, about 200 MPa away from the step. Where the two widths meet there is a sharp 270&deg; inside corner. In theory the stress there is infinite (the Williams singularity), so it keeps rising as the mesh gets finer. The question is what number you can honestly report, when the free Learning Edition caps every model at 1,000 nodes.</p>
 
 <h2>The approach: three tiers</h2>
@@ -184,7 +195,7 @@ page("fem", "MENG 4553 Finite Element Methods in Abaqus: a three-tier submodel c
 <p>Each model stays under the limit, but together they reach a mesh far finer than one 1,000-node model could.</p>
 {fig("fem_4.jpg", "The three meshes at true scale: each tier zooms into the corner of the one before.")}
 
-<h2>Results</h2>
+{fig("fem_1.jpg", "Von Mises stress in the three tiers.")}
 {kpis(("436", "MPa, tier 1 peak"), ("1,155", "MPa, tier 2 peak"), ("1,555", "MPa, tier 3 peak"), ("2,057", "MPa, extrapolated"))}
 <p>I checked mesh convergence with Richardson extrapolation, as set out in ASME V&amp;V 10. The extrapolated peak is 2,057 MPa, but the grid convergence index (GCI) is 40%. That doesn't mean the models are wrong. It is what a singular corner should do: the stress never settles. The useful conclusion is that you can't design to the peak at a sharp corner. You add a fillet, or you judge the part on the stress a short distance away.</p>
 {fig("fem_2.jpg", "Peak stress against mesh size: it keeps climbing, as a singularity should.")}
@@ -197,9 +208,6 @@ page("fem", "MENG 4553 Finite Element Methods in Abaqus: a three-tier submodel c
   {fig("fem_5.jpg", "Notched bar: mesh, plastic strain and temperature at the neck.")}
   {fig("fem_6.jpg", "Peak temperature against displacement.")}
 </div>
-
-<h2>Final project (in progress)</h2>
-<p>A notched shaft followed end to end in Abaqus: from manufacturing through to service loads, with plasticity, damage and thermal effects. The submodeling method above is how it gets enough detail at the notch.</p>
 </section>
 """)
 
@@ -247,28 +255,23 @@ page("drone", "MENG 3705 System Dynamics: nonlinear quadcopter model and cascade
 """)
 
 # ------------------------------------------------------------------ pawl
-page("pawl", "Research assistant: an automated Abaqus search over 3,000+ ratchet-pawl geometries for 3D-printed resin micro actuators.", f"""
-{hero("Research Assistant, Micro Linear Actuators &middot; AUC &middot; 2026&ndash;", TITLES["pawl"],
-      "A tiny 3D-printed resin pawl has to lock the actuator and survive the load. I automated the search: over 3,000 designs tested by FEA, and 20 that pass every check.",
-      [("Software", "Abaqus + Python"), ("Material", "3D-printed resin"), ("Designs tested", "3,000+")])}
-<div class="cover contain"><img src="../img/pawl_mises.jpg" alt="Abaqus von Mises stress in a ratchet pawl"></div>
+page("pawl", "Research assistant at AUC: micro linear actuators driven by shape memory alloy springs.", f"""
+{hero("Research Assistant &middot; AUC &middot; 2026&ndash;", TITLES["pawl"],
+      "A linear actuator that moves in small steps and holds its position, driven by a shape memory alloy (SMA) spring that shortens when it is heated. We work on a large-scale model now. The goal is to bring it down to the micron level.",
+      [("Role", "Research Assistant"), ("Tools", "Abaqus, Python, 3D printing"), ("Scale now", "large-scale model")])}
 <section class="p-body">
 <h2>What it is</h2>
-<p>The research project builds small linear actuators driven by shape memory alloys (SMA), wires that shorten when heated. A ratchet and pawl holds the position between strokes. Printed in resin, the pawl is small and brittle, so it has to be stiff enough to lock and strong enough not to crack. Changing one dimension changes both.</p>
+<p>An SMA spring is simple to drive: heat it and it pulls. But it has to cool down before it can pull again, so something has to hold the position in between. We use a ratchet mechanism for that.</p>
 
-<h2>What we built: an automated design search</h2>
-<ul>
-  <li><b>Geometry:</b> a curved pawl arm built from up to five arcs, plus the rack teeth. The variables are arm thickness, arc curvatures and lengths, end radius, root fillets, base size, tooth pitch (0.8&ndash;2.2 mm), tooth height and ramp angle.</li>
-  <li><b>Each design:</b> a Python script builds it in Abaqus (grey resin, E = 2,800 MPa, 4 mm thick), meshes it within the 1,000-node limit, and simulates locking forward, reverse and travel.</li>
-  <li><b>Checks:</b> resin tension &le; 20 MPa and compression &le; 40 MPa; the lock must hold 4.5 N even at the weakest print corner; push force &le; 1.5 N; no buckling; fits in 10 &times; 10 mm.</li>
-  <li><b>Search:</b> a surrogate model picks which designs to simulate next, then a stress-guided step refines the best ones.</li>
-</ul>
+<h2>Why the step size matters</h2>
+<p>A normal ratchet stops once per tooth, so the smallest step is the size of a tooth, and the tooth is limited by how small we can manufacture it. Our latest design steps four times finer than its tooth pitch. That matters most at the micron level, where we can't just make the teeth smaller.</p>
+{kpis(("4&times;", "finer steps than the tooth pitch, by design"), ("3,000+", "ratchet designs tested automatically in FEA"), ("20", "designs that passed every check"))}
 
-<h2>Results</h2>
-{kpis(("4,600+", "designs simulated over six search runs"), ("20", "designs pass every check"), ("2.22", "safety factor of the best design"), ("7 &times; 5 mm", "size of the best design"))}
+<h2>Where it is now</h2>
+<p>The mechanism design is nearly done, and I have tested the SMA spring on its own on a printed rig. What is left is integration: getting the spring to drive the mechanism.</p>
 
 <h2>What I did</h2>
-<p>I am a research assistant on the project. I wrote the Python pipeline that builds, meshes and checks each pawl design in Abaqus, set up the search, and ran it.</p>
+<p>I wrote the Python pipeline that builds, meshes and checks each ratchet design in Abaqus, set up the search and ran it. I also work on the mechanism, the test rigs and the spring tests.</p>
 </section>
 """)
 
@@ -296,31 +299,78 @@ page("rov", "AUC Aquavaders: mechanical team lead for an underwater robot in the
 
 <h2>What I did</h2>
 <p>In my first year I designed the propulsion and buoyancy layout and ran the CFD. As team lead, I split the work, manage the timeline, and coordinate with the software and electronics teams, so that the mechanics, wiring and controls fit together.</p>
+
+<h2>This year's redesign</h2>
+<p>Last year's robot had a heavy frame, a housing that cracked, and seals that were hard to get right. So I led a full redesign this season, with those problems as the targets.</p>
+<ul>
+  <li><b>Smaller:</b> the thrusters, electronics, camera and gripper now fit in 470 &times; 267 &times; 259 mm. Length, width and height together went from 1,318 to 996 mm, 24% less.</li>
+  <li><b>Lighter plates:</b> I had AI script the finite element runs for 26 load cases and used them to size the HDPE plates. They came out 25% lighter, with a safety factor of about 5 at full thrust.</li>
+  <li><b>One sealed box:</b> the electronics go in a single CNC-machined aluminium box with two O-rings.</li>
+</ul>
+<p>These are calculated numbers, not test results. We start manufacturing in January 2027, and the pool tests come after that.</p>
 </section>
 """)
 
 # ------------------------------------------------------------------ simulator
-page("simulator", "MENG 4778 Microcontrollers and Mechatronics: a force-feedback steering wheel for a driving simulator.", f"""
+page("simulator", "MENG 4778 Microcontrollers and Mechatronics: a force-feedback steering wheel we built, wired and raced with.", f"""
 {hero("MENG 4778 Microcontrollers &amp; Mechatronics &middot; Fall 2026", TITLES["simulator"],
-      "I race in a sim league with friends, and a wheel that pushes back like a real car makes it feel like driving. So for our mechatronics project we are building one: at least 2.5 Nm of force feedback from a DC motor, run by an Arduino.",
-      [("Team", "5"), ("Status", "in progress"), ("My part", "CAM / CNC, assembly, electronics")])}
-<div class="figs">
-  {fig("sim_cad.jpg", "CAD of the wheel base.")}
-  {fig("sim_cad2.jpg", "The drive: DC motor and 5:1 belt reduction.")}
-</div>
+      "I race in a sim league with friends, and a wheel that pushes back makes it feel like driving. So for our mechatronics project we built one. It plugs in over USB, and we drove it in Automobilista 2 and F1 24.",
+      [("Team", "5"), ("Status", "built and working"), ("My part", "CNC, assembly, wiring, debugging")])}
+<div class="cover"><img src="../img/wheel_built.jpg" alt="The finished force-feedback wheel on the lab bench: motor, belt, shaft, electronics and rim"></div>
 <section class="p-body">
 <h2>What it is</h2>
-<p>The group project for MENG 4778 Microcontrollers and Mechatronics. I race in a sim league with friends, and a wheel without force feedback feels dead: you can't feel the grip go. So our group of five is building one that pushes back.</p>
+<p>A wheel without force feedback feels dead: you can't feel the grip go. Ours reads the steering angle, the game works out the forces, and a motor pushes them back into your hands.</p>
+{embed("wheel.html", "wheel_poster.jpg", "3D model of the force-feedback wheel", "This is our SolidWorks assembly. Turn it, take it apart, or press Turn the wheel to see the belt drive move. The rim is adapted from <a href='https://www.thingiverse.com/thing:4058270' target='_blank' rel='noopener'>Formula B1 by bremme</a> (CC BY-NC-SA), and this model is shared under the same licence.")}
 
-<h2>What we're building</h2>
+<h2>What we built</h2>
 <ul>
-  <li>A DC motor drives the steering shaft through a 5:1 belt, so a small motor gives enough torque.</li>
-  <li>A 600-pulse encoder reads the wheel angle; an Arduino and motor driver set the torque.</li>
-  <li>The game sends the effects over USB: centering, damping and vibration.</li>
+  <li><b>Drive:</b> a 24 V brushed DC motor turns the steering shaft through a 4:1 belt, so a small motor gives a stronger push without the notchy feel of gears.</li>
+  <li><b>Sensing:</b> an AS5600 magnetic encoder reads the angle of the wheel over 900&deg; of steering.</li>
+  <li><b>Control:</b> an Arduino Leonardo runs open-source force-feedback firmware and shows up on the PC as a USB wheel. A BTS7960 board drives the motor.</li>
+  <li><b>Rim:</b> a CNC-cut plate with printed grips. A second Arduino inside it reads the buttons and sends them down three wires.</li>
 </ul>
 
-<h2>What I'm doing</h2>
-<p>I did the CAM and CNC machining of the wheel's main frame. Next I'm helping with assembly and the electronics.</p>
+<h2>What went wrong</h2>
+<p>Every failure was wiring. The one that taught us the most: the encoder died after its ground wire broke while the 5 V stayed on, and the wheel was left with a huge dead zone. We replaced the encoder and added strain relief. A pedal cable also snapped because it was too thin, and the wiring in the rim didn't fit until we daisy-chained the grounds. Next time I would check every connector and ground before the motor gets power.</p>
+
+<h2>What we haven't measured</h2>
+<p>We felt the force feedback in the game, but we haven't measured the torque at the rim or the delay from game to hands. Those are the next two tests.</p>
+
+<h2>What I did</h2>
+<p>I generated the G-code in Fusion 360 and machined the wheel plate on the CNC, then assembled, wired and debugged the whole thing with the team.</p>
+</section>
+""")
+
+# ------------------------------------------------------------------ turbine
+page("turbine", "MENG 4555 Applied Vibration: a model wind turbine tower with a tuned absorber that cuts its sway by 68% at the 6.35 Hz operating speed.", f"""
+{hero("MENG 4555 Applied Vibration &middot; Fall 2026", TITLES["turbine"],
+      "A turbine tower sways hard when its rotor turns close to the tower's own frequency. We built a small one, measured it, and added a steel ruler with a 10 g mass that takes out most of the sway at that speed.",
+      [("Team", "4"), ("Tools", "Python, Arduino, CAD, 3D printing"), ("My part", "testing and tuning"), ("Status", "built and tested")])}
+<section class="p-body">
+<div class="figs vids">
+  <figure><video controls muted loop playsinline preload="metadata"><source src="../img/tower_without.mp4#t=5" type="video/mp4"></video><figcaption>Without the absorber, at about 6.35 Hz.</figcaption></figure>
+  <figure><video controls muted loop playsinline preload="none" poster="../img/tower_with.jpg"><source src="../img/tower_with.mp4" type="video/mp4"></video><figcaption>With the absorber, at the same speed.</figcaption></figure>
+</div>
+
+<h2>What it is</h2>
+<p>The tower is a plastic pipe in a 3D-printed base, with a printed nacelle and rotor on top. A stepper motor turns the rotor, and a 2 g screw on it makes it unbalanced on purpose, so it shakes the tower. An accelerometer at the top measures the sway.</p>
+<p>The absorber is a second, smaller spring and mass: a steel ruler clamped to the nacelle with a 10 g mass on it. When it swings against the tower, it pulls the tower back.</p>
+
+<h2>What I did</h2>
+<p>I ran the tests with the team and tuned the absorber. We drove the tower at its resonance, moved the mass along the ruler, and ran it again. After 15 set-ups we settled on 10 g at 19 cm. I also edited the report and put the slides together.</p>
+<p>I used Claude for the Arduino code, the test scripts and the model fit, and we checked its results against our measurements.</p>
+
+<h2>Results</h2>
+{kpis(("&minus;68%", "sway at 6.35 Hz, 1.09 &rarr; 0.35 g; our target was 50%"), ("6.44 Hz", "resonance from our model, against 6.40 Hz measured"), ("15", "absorber set-ups tested"))}
+{fig("tower_response.jpg", "Sway of the tower against rotor speed. Grey: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed.")}
+<p>It is not better at every speed. The absorber moves the tower's resonance up to 7.07 Hz, and there it sways more than before (1.50 g against 1.11 g). So it works at the speed we designed for, and the turbine would have to stay below 7 Hz.</p>
+
+<h2>Why it moved the peak</h2>
+<p>A well-tuned absorber splits the peak into two smaller ones. Ours was tuned too low, so the tower only felt a stiffer spring and its peak moved up. The clamp that holds the ruler was also not stiff enough, which lowers the absorber's frequency further.</p>
+<p>The tower had a surprise too: its frequency drops as it swings more. A model with a normal spring puts the resonance at 6.54 Hz. We gave it a spring that softens with the swing, fitted it to all the runs together, and got 6.44 Hz.</p>
+
+<h2>What is next</h2>
+<p>A ruler tuned near 5.9 Hz with more damping and a stiffer clamp. That is the design that should lower the peak as well.</p>
 </section>
 """)
 

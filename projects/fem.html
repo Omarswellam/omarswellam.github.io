@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finite element analysis (Abaqus) | Omar Swellam</title>
-<meta name="description" content="MENG 4553 Finite Element Methods in Abaqus: a three-tier submodel chain that resolves a sharp corner within a 1,000-node license, plus thermo-plastic necking.">
+<meta name="description" content="MENG 4553 Finite Element Methods in Abaqus: a metal-cutting study with adaptive meshing, a three-tier submodel chain that resolves a sharp corner within a 1,000-node license, plus thermo-plastic necking.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +16,7 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="../index.html">Omar Swellam</a>
-    <nav class="links" style="display:flex">
+    <nav class="links inline">
       <a href="../index.html#projects">All projects</a>
       <a class="btn small" href="../Omar_Swellam_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
@@ -27,12 +28,20 @@
 <section class="p-hero">
   <p class="kicker">MENG 4553 Finite Element Methods &middot; Fall 2026</p>
   <h1>Finite element analysis (Abaqus)</h1>
-  <p class="lead">Finite element work in Abaqus for MENG 4553: a sharp-corner submodel study, a thermo-plastic necking lab and a final project. The highlight: our license only allows 1,000 nodes per model, so to see the stress at a sharp corner I zoomed in three times, each model feeding the next.</p>
-  <div class="facts"><span>Software <b>Abaqus + Python</b></span><span>Load <b>10 kN</b></span><span>Status <b>final project in progress</b></span></div>
+  <p class="lead">Finite element work in Abaqus for MENG 4553: a metal-cutting study, a sharp-corner submodel study and a necking lab. Our license only allows 1,000 nodes per model, so most of the work is getting an answer you can trust out of a small mesh.</p>
+  <div class="facts"><span>Software <b>Abaqus + Python</b></span><span>Limit <b>1,000 nodes per model</b></span><span>Final project <b>solo</b></span></div>
 </section>
-<div class="cover contain"><img src="../img/fem_1.jpg" alt="Von Mises stress in the three submodel tiers"></div>
+<div class="cover contain"><img src="../img/fem_ale.jpg" alt="Simulated metal cut, without and with adaptive meshing, coloured by plastic strain"></div>
 <section class="p-body">
-<h2>Highlight: a sharp corner in 1,000 nodes</h2>
+<h2>Final project: what decides the result of a simulated metal cut?</h2>
+<p>When you simulate a cut, the chip stretches the elements until they are badly distorted. Adaptive (ALE) meshing keeps smoothing the mesh while it deforms. The project was about whether it helps. I also wanted to know which settings of the model decide the answer.</p>
+<p>I simulated cutting AISI 4340 steel in Abaqus/Explicit, with plasticity and damage. Changing one setting at a time gave no clear picture. So I ran a designed experiment, where many settings change together in a planned pattern, and analysed it with ANOVA. AI scripted the runs and the analysis.</p>
+<div class="kpis"><div><b>96</b><span>runs, 92 of them finished</span></div><div><b>15</b><span>settings tested</span></div><div><b>&minus;161 N</b><span>thrust force when friction drops from 0.4 to 0.1</span></div><div><b>11.0 &rarr; 3.5</b><span>element aspect ratio (95th percentile) with ALE, at the given settings</span></div></div>
+<p>Friction was the only setting that affected everything: both cutting forces, how long the chip stays on the tool, and how far it lifts off. The largest effect on the main cutting force came from a numerical setting (hourglass control), not from the material, so the force values need care. Adaptive meshing makes the mesh much cleaner, but on its own it had no significant effect on any of the four results.</p>
+<figure><img src="../img/fem_anova.jpg" alt="Effect of each setting on the four results. Blue bars are significant (p &lt; 0.05), grey bars are not." loading="lazy"><figcaption>Effect of each setting on the four results. Blue bars are significant (p &lt; 0.05), grey bars are not.</figcaption></figure>
+<p>What this doesn't show: each setting was tested at only two values. I had no cutting test to compare against, so the model isn't validated, and the chip doesn't curl the way a real one does.</p>
+
+<h2>A sharp corner in 1,000 nodes</h2>
 <p>The part is a stepped plate under 10 kN, about 200 MPa away from the step. Where the two widths meet there is a sharp 270&deg; inside corner. In theory the stress there is infinite (the Williams singularity), so it keeps rising as the mesh gets finer. The question is what number you can honestly report, when the free Learning Edition caps every model at 1,000 nodes.</p>
 
 <h2>The approach: three tiers</h2>
@@ -44,7 +53,7 @@
 <p>Each model stays under the limit, but together they reach a mesh far finer than one 1,000-node model could.</p>
 <figure><img src="../img/fem_4.jpg" alt="The three meshes at true scale: each tier zooms into the corner of the one before." loading="lazy"><figcaption>The three meshes at true scale: each tier zooms into the corner of the one before.</figcaption></figure>
 
-<h2>Results</h2>
+<figure><img src="../img/fem_1.jpg" alt="Von Mises stress in the three tiers." loading="lazy"><figcaption>Von Mises stress in the three tiers.</figcaption></figure>
 <div class="kpis"><div><b>436</b><span>MPa, tier 1 peak</span></div><div><b>1,155</b><span>MPa, tier 2 peak</span></div><div><b>1,555</b><span>MPa, tier 3 peak</span></div><div><b>2,057</b><span>MPa, extrapolated</span></div></div>
 <p>I checked mesh convergence with Richardson extrapolation, as set out in ASME V&amp;V 10. The extrapolated peak is 2,057 MPa, but the grid convergence index (GCI) is 40%. That doesn't mean the models are wrong. It is what a singular corner should do: the stress never settles. The useful conclusion is that you can't design to the peak at a sharp corner. You add a fillet, or you judge the part on the stress a short distance away.</p>
 <figure><img src="../img/fem_2.jpg" alt="Peak stress against mesh size: it keeps climbing, as a singularity should." loading="lazy"><figcaption>Peak stress against mesh size: it keeps climbing, as a singularity should.</figcaption></figure>
@@ -57,12 +66,9 @@
   <figure><img src="../img/fem_5.jpg" alt="Notched bar: mesh, plastic strain and temperature at the neck." loading="lazy"><figcaption>Notched bar: mesh, plastic strain and temperature at the neck.</figcaption></figure>
   <figure><img src="../img/fem_6.jpg" alt="Peak temperature against displacement." loading="lazy"><figcaption>Peak temperature against displacement.</figcaption></figure>
 </div>
-
-<h2>Final project (in progress)</h2>
-<p>A notched shaft followed end to end in Abaqus: from manufacturing through to service loads, with plasticity, damage and thermal effects. The submodeling method above is how it gets enough detail at the notch.</p>
 </section>
 <nav class="next">
-  <a href="s5.html">&larr; Previous<b>Five-axis 3D printer (S5)</b></a>
+  <a href="rov.html">&larr; Previous<b>Underwater robot (ROV)</b></a>
   <a href="drone.html">Next &rarr;<b>Quadcopter modeling and control</b></a>
 </nav>
 </main>
@@ -70,7 +76,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:Omar-swellam@aucegypt.edu">Omar-swellam@aucegypt.edu</a></p>
-    <p>Built with the help of Claude (Anthropic). All projects and results are my own work.</p>
+    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
   </div>
 </footer>
 

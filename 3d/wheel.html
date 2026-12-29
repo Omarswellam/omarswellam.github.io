@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Force-feedback steering wheel, 3D view</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#0e1116;--muted:#5b6270;--line:#e6e8ec;--accent:#1f4a94;--accent-soft:#e9eef7;--on-accent:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#181c24;--card:#14171d;--text:#f2f4f7;--muted:#a2a9b6;--line:#2c313d;--accent:#93b4ee;--accent-soft:#1a2436;--on-accent:#0b0d11}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+header{padding:10px 14px 0}
+h1{margin:0;font-size:15px;font-weight:650;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+#view{position:relative;flex:1;min-height:0}
+canvas{display:block;width:100%;height:100%;cursor:grab}
+canvas:active{cursor:grabbing}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines line{stroke:var(--accent);stroke-width:1.2}
+#lines circle{fill:var(--accent);stroke:var(--card);stroke-width:1.5}
+.lb{position:absolute;left:0;top:0;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:12.5px;font-weight:600;white-space:nowrap;pointer-events:none}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
+#msg[hidden]{display:none}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 14px}
+#bar label{display:flex;align-items:center;gap:8px;flex:1;min-width:125px;max-width:340px;font-weight:600;font-size:13px;white-space:nowrap}
+input[type=range]{flex:1;min-width:0;accent-color:var(--accent);height:28px}
+button{font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+footer{padding:0 14px 8px;color:var(--muted);font-size:11px}
+footer a{color:inherit}
+@media (max-width:500px){#bar label{flex-basis:100%;max-width:none}}
+.poster header,.poster #bar,.poster footer,.poster #msg,.poster #lines,.poster .lb{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Force-feedback steering wheel</h1>
+<p>Our SolidWorks assembly. 24 V DC motor, 4:1 GT2 belt, AS5600 magnetic encoder, Arduino Leonardo.</p>
+</header>
+<main id="view">
+<canvas aria-label="3D model of the wheelbase. Drag to turn it."></canvas>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="msg">Loading 3D model...</div>
+</main>
+<div id="bar">
+<label for="apart">Take apart <input type="range" id="apart" min="0" max="1" step="0.01" value="0"></label>
+<button type="button" id="turn" aria-pressed="false">Turn the wheel</button>
+<button type="button" id="labels" aria-pressed="false">Labels</button>
+<button type="button" id="reset">Reset view</button>
+</div>
+<footer>Rim adapted from "Formula B1" by bremme (<a href="https://www.thingiverse.com/thing:4058270" target="_blank" rel="noopener">Thingiverse 4058270</a>), CC BY-NC-SA.</footer>
+<script src="three.js"></script>
+<script>
+(function(){
+"use strict";
+var view=document.getElementById('view'),canvas=view.querySelector('canvas'),msg=document.getElementById('msg'),svg=document.getElementById('lines'),
+    slider=document.getElementById('apart'),lbBtn=document.getElementById('labels'),resetBtn=document.getElementById('reset'),turnBtn=document.getElementById('turn');
+var poster=/[?&]poster\b/.test(location.search);
+if(poster)document.body.classList.add('poster');
+var TH=window.S7THREE,renderer,scene,camera,controls,parts=[],labels=[],raf=0,t=0,showLabels=false,zoom=1,fit=null,w=1,h=1,axes={},ratio={},turning=false,ang=0,phase=0,last=0;
+var DIR,EL,SPREAD={frame:.12,drive:.75,wheel:.35,elec:.6};
+
+function fail(e){console.error(e);msg.textContent='The 3D model could not be loaded.';}
+if(!TH){fail(new Error('three.js missing'));return;}
+fetch('wheel.bin').then(function(r){if(!r.ok)throw new Error('wheel.bin '+r.status);return r.arrayBuffer();}).then(init).catch(fail);
+
+function init(buf){
+  var n=new DataView(buf).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),base=4+n;
+  renderer=new TH.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:poster});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  scene=new TH.Scene();
+  scene.add(new TH.HemisphereLight(0xffffff,0x8d949d,1.6));
+  [[.8,1.6,1.1,1.9],[-1,.4,-.8,1],[-1,.6,1,.6]].forEach(function(l){var d=new TH.DirectionalLight(0xffffff,l[3]);d.position.set(l[0],l[1],l[2]);scene.add(d);});
+  var geos=H.meshes.map(function(m){
+    var q=new Uint16Array(buf.slice(base+m.vo,base+m.vo+m.nv*6)),p=new Float32Array(m.nv*3);
+    for(var k=0;k<p.length;k++)p[k]=q[k]/65535*m.sc[k%3]+m.lo[k%3];
+    var g=new TH.BufferGeometry();g.setAttribute('position',new TH.BufferAttribute(p,3));
+    var Ix=m.i32?Uint32Array:Uint16Array;
+    g.setIndex(new TH.BufferAttribute(new Ix(buf.slice(base+m.io,base+m.io+m.nf*3*Ix.BYTES_PER_ELEMENT)),1));
+    g.computeVertexNormals();g.computeBoundingBox();return g;
+  });
+  Object.keys(H.axes).forEach(function(k){axes[k]={p:new TH.Vector3().fromArray(H.axes[k].p),d:new TH.Vector3().fromArray(H.axes[k].d).normalize()};});
+  ratio={wheel:1,motor:H.driveRatio,idler:-H.idlerRatio};
+  var gbox={};
+  H.inst.forEach(function(d){
+    var g=geos[d.m],base=new TH.Matrix4().fromArray(d.xf),b=g.boundingBox.clone().applyMatrix4(base);
+    var mesh=new TH.Mesh(g,new TH.MeshStandardMaterial({color:d.c,metalness:(d.mt||0)*.8,roughness:d.rg==null?.55:d.rg}));
+    mesh.matrixAutoUpdate=false;scene.add(mesh);
+    (gbox[d.g]=gbox[d.g]||new TH.Box3()).union(b);
+    parts.push({mesh:mesh,base:base,box:b,c:b.getCenter(new TH.Vector3()),sz:b.getSize(new TH.Vector3()).length(),g:d.g,rot:d.r,lb:d.lb,off:new TH.Vector3()});
+  });
+  // taking it apart: each group slides out, and named parts spread out from the middle of their group
+  var sets={};
+  parts.forEach(function(p){if(p.lb){var k=p.g+p.lb;(sets[k]=sets[k]||[]).push(p);}});
+  Object.keys(sets).forEach(function(k){var c=new TH.Vector3();sets[k].forEach(function(p){c.add(p.c);});sets[k].c=c.multiplyScalar(1/sets[k].length);});
+  parts.forEach(function(p){
+    var near=null,best=1e9;
+    if(p.lb)near=sets[p.g+p.lb];
+    else Object.keys(sets).forEach(function(k){if(sets[k][0].g!==p.g)return;sets[k].forEach(function(s){var d=s.box.distanceToPoint(p.c);if(d<best){best=d;near=sets[k];}});}); // screws go with the part they sit in
+    p.off.fromArray(H.groups[p.g]);
+    if(near)p.off.addScaledVector(near.c.clone().sub(gbox[p.g].getCenter(new TH.Vector3())),SPREAD[p.g]);
+  });
+  Object.keys(H.labels).forEach(function(k){
+    var part=parts.filter(function(p){return p.lb===k;}).sort(function(a,b){return b.sz-a.sz;})[0];if(!part)return;
+    var el=document.createElement('div');el.className='lb';el.textContent=H.labels[k];view.appendChild(el);el.hidden=true;
+    var NS='http://www.w3.org/2000/svg',line=document.createElementNS(NS,'line'),dot=document.createElementNS(NS,'circle');
+    dot.setAttribute('r',4);svg.appendChild(line);svg.appendChild(dot);line.style.display=dot.style.display='none';
+    // anchor on the part itself: the corner of the mesh nearest its centre
+    var a=part.mesh.geometry.attributes.position,m=part.mesh.geometry.boundingBox.getCenter(new TH.Vector3()),v=new TH.Vector3(),q=new TH.Vector3(),bd=1e9;
+    for(var i=0;i<a.count;i+=3){v.fromBufferAttribute(a,i);var d=v.distanceTo(m);if(d<bd){bd=d;q.copy(v);}}
+    labels.push({el:el,line:line,dot:dot,p:q,part:part});
+  });
+  camera=new TH.PerspectiveCamera(30,1.5,5,20000);
+  DIR=new TH.Vector3(-1,.62,.95).normalize();EL=Math.asin(DIR.y);
+  controls=new TH.OrbitControls(camera,canvas);
+  controls.enableDamping=true;controls.dampingFactor=.1;controls.enablePan=false;controls.enableZoom=false;
+  controls.autoRotate=!poster&&!matchMedia('(prefers-reduced-motion: reduce)').matches;controls.autoRotateSpeed=.8;
+  canvas.style.touchAction='pan-y'; // page can still scroll until the model has been touched
+  canvas.addEventListener('pointerdown',function(){controls.autoRotate=false;controls.enableZoom=true;canvas.style.touchAction='none';kick();},true);
+  window.addEventListener('blur',function(){controls.enableZoom=false;canvas.style.touchAction='pan-y';});
+  // remember the user's own zoom so that the slider and resizing keep it
+  controls.addEventListener('change',function(){if(fit)zoom=camera.position.distanceTo(controls.target)/fit.d;});
+  msg.hidden=true;
+  place();resize(true);
+  new ResizeObserver(function(){resize(false);}).observe(view);
+  kick();
+}
+
+// centre and camera distance that keep every part in view from any turn angle
+function frameAt(t){
+  var box=new TH.Box3(),pts=[];
+  parts.forEach(function(p){var b=p.box.clone().translate(p.off.clone().multiplyScalar(t));box.union(b);
+    for(var i=0;i<8;i++)pts.push(new TH.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z));});
+  var c=box.getCenter(new TH.Vector3()),tv=Math.tan(camera.fov*Math.PI/360),th=tv*camera.aspect,d=0,d0=0;
+  var az0=Math.atan2(DIR.x,DIR.z);
+  for(var a=0;a<24;a++){
+    var az=az0+a*Math.PI/12,n=new TH.Vector3(Math.sin(az)*Math.cos(EL),Math.sin(EL),Math.cos(az)*Math.cos(EL)),
+        x=new TH.Vector3(0,1,0).cross(n).normalize(),y=n.clone().cross(x),need=0;
+    for(var i=0;i<pts.length;i++){var v=pts[i].clone().sub(c),z=v.dot(n);need=Math.max(need,Math.abs(v.dot(x))/th+z,Math.abs(v.dot(y))/tv+z);}
+    if(a===0)d0=need;d=Math.max(d,need);
+  }
+  return {c:c,d:poster?d0*1.02:(d0+d)/2*(showLabels?1.04:.97)};
+}
+function place(){
+  var R={},T=new TH.Matrix4();
+  Object.keys(axes).forEach(function(k){var a=axes[k];
+    R[k]=new TH.Matrix4().makeTranslation(a.p.x,a.p.y,a.p.z).multiply(new TH.Matrix4().makeRotationAxis(a.d,ang*ratio[k])).multiply(new TH.Matrix4().makeTranslation(-a.p.x,-a.p.y,-a.p.z));});
+  parts.forEach(function(p){
+    p.mesh.matrix.copy(p.base);if(p.rot&&ang)p.mesh.matrix.premultiply(R[p.rot]);
+    p.mesh.matrix.premultiply(T.makeTranslation(p.off.x*t,p.off.y*t,p.off.z*t));p.mesh.matrixWorldNeedsUpdate=true;});
+}
+function reframe(dir){
+  fit=frameAt(t);
+  var z=zoom,v=dir||camera.position.clone().sub(controls.target).normalize();
+  controls.target.copy(fit.c);camera.position.copy(fit.c).addScaledVector(v,fit.d*z);
+  controls.minDistance=fit.d*.25;controls.maxDistance=fit.d*2.5;
+  zoom=z;
+}
+function resize(first){
+  w=view.clientWidth;h=view.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  reframe(first?DIR:null);controls.update();kick();
+}
+function kick(){if(!raf&&renderer)raf=requestAnimationFrame(tick);}
+function tick(){
+  raf=0;var now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
+  if(turning){phase+=dt*1.1;ang=Math.sin(phase)*Math.PI*.6;place();}
+  var moved=controls.update();
+  renderer.render(scene,camera);drawLabels();
+  if(moved||controls.autoRotate||turning)kick();
+}
+function drawLabels(){
+  if(!showLabels)return;
+  var v=new TH.Vector3(),list=labels.map(function(L){
+    v.copy(L.p).applyMatrix4(L.part.mesh.matrix).project(camera);
+    L.ax=(v.x+1)/2*w;L.ay=(1-v.y)/2*h;L.W=L.el.offsetWidth;L.H=L.el.offsetHeight;return L;});
+  // two columns, split by where the part is on screen, ordered top to bottom so leader lines do not cross
+  list.sort(function(a,b){return a.ax-b.ax;});
+  var half=Math.floor(list.length/2);
+  [list.slice(0,half),list.slice(half)].forEach(function(col,side){
+    col.sort(function(a,b){return a.ay-b.ay;});
+    var gap=10,m=8,reach=Math.max(70,w*.32);
+    col.forEach(function(L,i){
+      L.lx=side?Math.min(w-m-L.W,w/2+reach):Math.max(m,w/2-reach-L.W);
+      L.ly=Math.max(m,L.ay-L.H/2-14,i?col[i-1].ly+col[i-1].H+gap:0);});
+    for(var i=col.length-1;i>=0;i--){var lim=(i===col.length-1?h-m:col[i+1].ly-gap)-col[i].H;if(col[i].ly>lim)col[i].ly=lim;}
+    col.forEach(function(L){
+      L.el.style.transform='translate('+L.lx.toFixed(1)+'px,'+L.ly.toFixed(1)+'px)';
+      L.line.setAttribute('x1',L.ax);L.line.setAttribute('y1',L.ay);
+      L.line.setAttribute('x2',side?L.lx:L.lx+L.W);L.line.setAttribute('y2',L.ly+L.H/2);
+      L.dot.setAttribute('cx',L.ax);L.dot.setAttribute('cy',L.ay);});
+  });
+}
+slider.addEventListener('input',function(){if(!renderer)return;t=+slider.value;place();reframe();kick();});
+lbBtn.addEventListener('click',function(){if(!renderer)return;showLabels=!showLabels;lbBtn.setAttribute('aria-pressed',String(showLabels));
+  labels.forEach(function(L){L.el.hidden=!showLabels;L.line.style.display=L.dot.style.display=showLabels?'':'none';});reframe();kick();});
+turnBtn.addEventListener('click',function(){if(!renderer)return;turning=!turning;turnBtn.setAttribute('aria-pressed',String(turning));if(!turning){ang=phase=0;place();}controls.autoRotate=false;kick();});
+resetBtn.addEventListener('click',function(){if(!renderer)return;controls.autoRotate=false;turning=false;ang=phase=0;turnBtn.setAttribute('aria-pressed','false');t=0;slider.value=0;zoom=1;place();
+  controls.enableDamping=false;controls.update();controls.enableDamping=true;reframe(DIR);controls.update();kick();});
+})();
+</script>
+</body>
+</html>

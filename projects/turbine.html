@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind turbine vibration absorber | Omar Swellam</title>
+<meta name="description" content="MENG 4555 Applied Vibration: a model wind turbine tower with a tuned absorber that cuts its sway by 68% at the 6.35 Hz operating speed.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">Omar Swellam</a>
+    <nav class="links inline">
+      <a href="../index.html#projects">All projects</a>
+      <a class="btn small" href="../Omar_Swellam_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap narrow">
+<a class="back" href="../index.html#projects">&larr; All projects</a>
+<section class="p-hero">
+  <p class="kicker">MENG 4555 Applied Vibration &middot; Fall 2026</p>
+  <h1>Wind turbine vibration absorber</h1>
+  <p class="lead">A turbine tower sways hard when its rotor turns close to the tower's own frequency. We built a small one, measured it, and added a steel ruler with a 10 g mass that takes out most of the sway at that speed.</p>
+  <div class="facts"><span>Team <b>4</b></span><span>Tools <b>Python, Arduino, CAD, 3D printing</b></span><span>My part <b>testing and tuning</b></span><span>Status <b>built and tested</b></span></div>
+</section>
+<section class="p-body">
+<div class="figs vids">
+  <figure><video controls muted loop playsinline preload="metadata"><source src="../img/tower_without.mp4#t=5" type="video/mp4"></video><figcaption>Without the absorber, at about 6.35 Hz.</figcaption></figure>
+  <figure><video controls muted loop playsinline preload="none" poster="../img/tower_with.jpg"><source src="../img/tower_with.mp4" type="video/mp4"></video><figcaption>With the absorber, at the same speed.</figcaption></figure>
+</div>
+
+<h2>What it is</h2>
+<p>The tower is a plastic pipe in a 3D-printed base, with a printed nacelle and rotor on top. A stepper motor turns the rotor, and a 2 g screw on it makes it unbalanced on purpose, so it shakes the tower. An accelerometer at the top measures the sway.</p>
+<p>The absorber is a second, smaller spring and mass: a steel ruler clamped to the nacelle with a 10 g mass on it. When it swings against the tower, it pulls the tower back.</p>
+
+<h2>What I did</h2>
+<p>I ran the tests with the team and tuned the absorber. We drove the tower at its resonance, moved the mass along the ruler, and ran it again. After 15 set-ups we settled on 10 g at 19 cm. I also edited the report and put the slides together.</p>
+<p>I used Claude for the Arduino code, the test scripts and the model fit, and we checked its results against our measurements.</p>
+
+<h2>Results</h2>
+<div class="kpis"><div><b>&minus;68%</b><span>sway at 6.35 Hz, 1.09 &rarr; 0.35 g; our target was 50%</span></div><div><b>6.44 Hz</b><span>resonance from our model, against 6.40 Hz measured</span></div><div><b>15</b><span>absorber set-ups tested</span></div></div>
+<figure><img src="../img/tower_response.jpg" alt="Sway of the tower against rotor speed. Grey: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed." loading="lazy"><figcaption>Sway of the tower against rotor speed. Grey: without the absorber. Blue: with 10 g at 19 cm. The dotted line is the 6.35 Hz operating speed.</figcaption></figure>
+<p>It is not better at every speed. The absorber moves the tower's resonance up to 7.07 Hz, and there it sways more than before (1.50 g against 1.11 g). So it works at the speed we designed for, and the turbine would have to stay below 7 Hz.</p>
+
+<h2>Why it moved the peak</h2>
+<p>A well-tuned absorber splits the peak into two smaller ones. Ours was tuned too low, so the tower only felt a stiffer spring and its peak moved up. The clamp that holds the ruler was also not stiff enough, which lowers the absorber's frequency further.</p>
+<p>The tower had a surprise too: its frequency drops as it swings more. A model with a normal spring puts the resonance at 6.54 Hz. We gave it a spring that softens with the swing, fitted it to all the runs together, and got 6.44 Hz.</p>
+
+<h2>What is next</h2>
+<p>A ruler tuned near 5.9 Hz with more damping and a stiffer clamp. That is the design that should lower the peak as well.</p>
+</section>
+<nav class="next">
+  <a href="drone.html">&larr; Previous<b>Quadcopter modeling and control</b></a>
+  <a href="launcher.html">Next &rarr;<b>Smart tennis ball launcher</b></a>
+</nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>&copy; 2026 Omar Swellam &middot; <a href="mailto:Omar-swellam@aucegypt.edu">Omar-swellam@aucegypt.edu</a></p>
+    <p>Built with the help of Claude (Anthropic). Team projects name the team size and my part.</p>
+  </div>
+</footer>
+
+<div class="lightbox" hidden><img alt=""><button aria-label="Close">&times;</button></div>
+<script src="../script.js"></script>
+</body>
+</html>
